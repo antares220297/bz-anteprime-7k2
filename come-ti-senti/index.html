@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="it" class="dark bz-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benessere Zen · Come ti senti / Cosa desideri · mockup interattivo</title>
+<link rel="preconnect" href="https://benesserezen.shop">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>/* Benessere Zen — unica sorgente dei valori (DESIGN-SYSTEM.md).
+   Caricato una volta da layout/theme.liquid, prima del resto del tema.
+   I pesi 700 e 900 restano solo come file di font: il testo usa 400/500/600.
+   Il wordmark tiene Zen Old Mincho 900, che è il marchio e non un testo. */
+
+/* Benessere Zen v4.1 shared tokens. Scoped to .bz so Eurus is unchanged. */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/figtree-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/figtree-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/figtree-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/figtree-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Baskervville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/baskervville-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Baskervville";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/baskervville-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Baskervville";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/baskervville-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Baskervville";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/baskervville-400i.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fallback misurati su Quarzo rosa. Metodo e tabelle in G-report.md. */
+@font-face {
+  font-family: "Figtree Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular");
+  size-adjust: 99.8470%;
+  ascent-override: 95.1456%;
+  descent-override: 25.0383%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Figtree Fallback";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans-Regular");
+  size-adjust: 100.5936%;
+  ascent-override: 94.4394%;
+  descent-override: 24.8525%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Figtree Fallback";
+  font-style: normal;
+  font-weight: 600;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 94.7481%;
+  ascent-override: 100.2658%;
+  descent-override: 26.3857%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Figtree Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 95.8101%;
+  ascent-override: 99.1544%;
+  descent-override: 26.0933%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Baskervville Fallback";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Times New Roman"), local("TimesNewRomanMT"), local("Liberation Serif"), local("LiberationSerif-Regular");
+  size-adjust: 109.3267%;
+  ascent-override: 91.2860%;
+  descent-override: 26.9833%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Baskervville Fallback";
+  font-style: normal;
+  font-weight: 500;
+  src: local("Times New Roman"), local("TimesNewRomanMT"), local("Liberation Serif"), local("LiberationSerif-Regular");
+  size-adjust: 109.9848%;
+  ascent-override: 90.7398%;
+  descent-override: 26.8219%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Baskervville Fallback";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Times New Roman Italic"), local("TimesNewRoman-ItalicMT"), local("Liberation Serif Italic"), local("LiberationSerif-Italic");
+  size-adjust: 103.2791%;
+  ascent-override: 96.6314%;
+  descent-override: 28.5634%;
+  line-gap-override: 0%;
+}
+
+/* Subset: space, B, Z, e, n, r, s — the glyphs in "Benessere Zen". */
+@font-face {
+  font-family: "Zen Old Mincho";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("https://benesserezen.shop/cdn/shop/t/32/assets/zen-old-mincho-900.woff2") format("woff2");
+  unicode-range: U+20, U+42, U+5A, U+65, U+6E, U+72-73;
+}
+
+:root{
+  /* Colore: superfici */
+  --bz-bg:#141312;              /* antracite, fondo pagina */
+  --bz-bg-2:#1b1917;            /* fascia alternata, footer */
+  --bz-surface:#201e1b;         /* card, pannelli scuri */
+  --bz-ritual-surface:#1a1618;  /* pannello del rituale su mobile e tablet */
+  --bz-surface-2:#29261f;       /* stato selezionato del menu, card in rilievo */
+  --bz-surface-light:#ece4d6;   /* pannello chiaro (FAQ mobile, Mattina e sera): max 1 per pagina */
+  /* Colore: accento */
+  --bz-gold:#c9a96e;            /* CTA primaria, «+», corsivo nei titoli, icone decorative */
+  --bz-gold-hover:#e3cb95;      /* hover della CTA primaria e del «+» */
+  --bz-gold-on-light:#7a5726;   /* oro su --bz-surface-light (5,17:1) */
+  /* Testo su scuro */
+  --bz-text:#eee7db;            /* avorio caldo: titoli, testo, prezzi */
+  --bz-text-2:#cdc4b4;          /* testo secondario, kicker */
+  --bz-text-3:#958d7f;          /* muted: categoria, note legali; min 12px */
+  /* Testo su chiaro */
+  --bz-ink:#24201b;
+  --bz-ink-2:#4d463c;
+  --bz-ink-3:#6b6255;
+  /* Testo su oro */
+  --bz-on-gold:#17140f;
+  /* Stato e errori */
+  --bz-status-open:#7bae7c;
+  --bz-status-soldout:#b77579;
+  --bz-status-low:#5b7bc9;
+  --bz-error:#e8a593;
+  --bz-error-on-light:#9e3b28;
+  /* Colore: pallini delle categorie prodotto */
+  --bz-cat-mala:#C9A96E;
+  --bz-cat-pendoli:#8FA4C8;
+  --bz-cat-candele:#D4896A;
+  --bz-cat-incensi:#8AA37A;
+  --bz-cat-burattate:#C4B49A;
+  --bz-cat-grezze:#A3A494;
+  --bz-cat-ciondoli:#C9929A;
+  --bz-cat-bracciali:#7EA8A0;
+  --bz-cat-porta-candele:#B8876A;
+  --bz-cat-ayurveda:#C9B056;
+  --bz-cat-collane:#A48BB8;
+  --bz-cat-cosmetici:#C9A8A0;
+  --bz-cat-oli:#A3946E;
+  --bz-cat-oggettistica:#A89B8C;
+  --bz-cat-tisane:#9B8A5C;
+  --bz-cat-default:var(--bz-gold);
+  --bz-dosha-vata:#aab4f6;
+  --bz-dosha-pitta:#f4a46a;
+  --bz-dosha-kapha:#6dd2b6;
+  /* Linee */
+  --bz-line:rgba(238,231,219,.11);        /* divisori, bordo card (decorativo) */
+  --bz-line-divider:rgba(238,231,219,.12); /* divisori della fascia hero e delle righe approvate */
+  --bz-line-2:rgba(238,231,219,.24);      /* chip, CTA secondaria */
+  --bz-line-field:rgba(238,231,219,.40);  /* campi di input: 3,34:1 */
+  --bz-line-light:rgba(36,32,27,.14);
+  --bz-line-light-2:rgba(36,32,27,.28);
+  --bz-line-light-field:rgba(36,32,27,.55);
+  /* Veli */
+  --bz-veil-bottom:linear-gradient(180deg,rgba(20,19,18,0) 0%,rgba(20,19,18,.65) 45%,rgba(20,19,18,.88) 100%);
+  --bz-veil-side:linear-gradient(90deg,rgba(20,19,18,.88) 0%,rgba(20,19,18,.65) 40%,rgba(20,19,18,0) 75%);
+  --bz-veil-badge:rgba(20,19,18,.80);
+  --bz-veil-trust:rgba(14,13,12,.72);
+  /* Focus */
+  --bz-focus-color:var(--bz-gold);
+  --bz-focus-width:2px;
+  --bz-focus-offset:3px;
+
+  /* Font */
+  --bz-font-serif:Baskervville,"Baskervville Fallback",Georgia,serif;
+  --bz-font-sans:Figtree,"Figtree Fallback",Arial,sans-serif;
+
+  /* Scala dei tipi (390 -> 1440) */
+  --bz-fs-h1:clamp(40px,31.09px + 2.286vw,64px);
+  --bz-fs-h1-compact:clamp(28px,23.54px + 1.143vw,40px);
+  --bz-fs-h2:clamp(30px,23.31px + 1.714vw,48px);
+  --bz-fs-h3:clamp(24px,21.03px + .762vw,32px);
+  --bz-fs-h4:clamp(18px,17.26px + .19vw,20px);
+  --bz-fs-lead:clamp(16px,15.26px + .19vw,18px);
+  --bz-fs-body:16px;
+  --bz-fs-sm:14px;
+  --bz-fs-xs:12px;
+  --bz-fs-product:14px;
+  --bz-fs-price:20px;
+  --bz-fs-price-lg:clamp(28px,25.03px + .762vw,36px);
+  --bz-fs-btn:14px;
+  --bz-lh-h1:1.05; --bz-lh-h2:1.1; --bz-lh-h3:1.15; --bz-lh-h4:1.25;
+  --bz-lh-body:1.6; --bz-lh-sm:1.5; --bz-lh-xs:1.4; --bz-lh-product:1.4; --bz-lh-price:1.2;
+  --bz-ls-h1:-.01em; --bz-ls-h2:-.005em; --bz-ls-kicker:.12em; --bz-ls-badge:.02em;
+
+  /* Spaziatura: scala base 4 */
+  --bz-sp-4:4px; --bz-sp-8:8px; --bz-sp-12:12px; --bz-sp-16:16px; --bz-sp-20:20px; --bz-sp-24:24px;
+  --bz-sp-28:28px; --bz-sp-32:32px; --bz-sp-40:40px; --bz-sp-48:48px; --bz-sp-56:56px; --bz-sp-64:64px;
+  --bz-sp-72:72px; --bz-sp-88:88px;
+
+  /* Spaziatura semantica: mobile */
+  --bz-margin:20px;
+  --bz-section-gap:56px;
+  --bz-panel-pad:20px;
+  --bz-grid-gap:12px;
+  --bz-gap-title-lead:8px;
+  --bz-gap-head-chips:16px;
+  --bz-gap-head-content:24px;
+  --bz-gap-content-cta:32px;
+  --bz-card-pad:8px;
+  --bz-control-h:44px;
+
+  /* Contenitore */
+  --bz-container-max:1440px;
+  --bz-measure:39.74em;
+
+  /* Raggi */
+  --bz-r-img:10px;
+  --bz-r-card:18px;
+  --bz-r-panel:28px;
+  --bz-r-pill:999px;
+  --bz-r-round:50%;
+
+  /* Icone */
+  --bz-icon-sm:18px; --bz-icon-md:20px; --bz-icon-lg:24px; --bz-icon-xl:40px;
+
+  /* Movimento */
+  --bz-dur-press:100ms;
+  --bz-dur-hover:150ms;
+  --bz-dur-standard:250ms;
+  --bz-dur-toast:220ms;
+  --bz-dur-ui:260ms;
+  --bz-dur-menu:200ms;
+  --bz-dur-large:400ms;
+  --bz-dur-image:400ms;
+  --bz-dur-fan:640ms;
+  --bz-dur-flip:760ms;
+  --bz-dur-ambient:1200ms;
+  --bz-ease-enter:cubic-bezier(.2,.75,.2,1);
+  --bz-ease-flip:cubic-bezier(.3,.7,.2,1);
+  --bz-ease-standard:cubic-bezier(.2,0,0,1);
+  --bz-ease-exit:cubic-bezier(.3,0,.8,.15);
+  --bz-ease-io:cubic-bezier(.4,0,.2,1);
+}
+@media (min-width:768px){
+  :root{--bz-section-gap:72px;--bz-panel-pad:32px;--bz-grid-gap:16px}
+}
+@media (min-width:1024px){
+  :root{--bz-margin:28px;--bz-section-gap:88px;--bz-panel-pad:48px;--bz-grid-gap:20px;
+        --bz-gap-title-lead:12px;--bz-gap-head-content:32px;--bz-gap-content-cta:40px;
+        --bz-fs-product:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--bz-dur-press:0ms;--bz-dur-ui:150ms;--bz-dur-large:150ms;--bz-dur-ambient:0ms}
+}
+
+
+/* Alias dei nomi storici del tema: puntano ai token, così il CSS già scritto
+   prende i valori del design system senza una seconda tavolozza. */
+:root{
+  --bg:var(--bz-bg);
+  --bg2:var(--bz-bg-2);
+  --card:var(--bz-surface);
+  --card2:var(--bz-surface-2);
+  --deep:var(--bz-bg-2);
+  --parch:var(--bz-surface-light);
+  --ivory:var(--bz-text);
+  --ivory2:var(--bz-text-2);
+  --mute:var(--bz-text-3);
+  --gold:var(--bz-gold);
+  --goldl:var(--bz-gold-hover);
+  --line:var(--bz-line);
+  --line2:var(--bz-line-2);
+  --r:var(--bz-r-card);
+  --rl:var(--bz-r-panel);
+  --rs:var(--bz-r-img);
+  --sp:var(--bz-section-gap);
+  --side:var(--bz-margin);
+  --g:var(--bz-grid-gap);
+  --serif:var(--bz-font-serif);
+  --sans:var(--bz-font-sans);
+  --ease:var(--bz-ease-enter);
+  --ease-io:var(--bz-ease-standard);
+  --t-micro:var(--bz-dur-hover);
+  --t-ui:var(--bz-dur-ui);
+  --t-flip:var(--bz-dur-large);
+  --t-fade:var(--bz-dur-ambient);
+}
+.bz,.bz-scope{
+  font-family:var(--bz-font-sans);
+  color:var(--bz-text);
+  -webkit-font-smoothing:antialiased;
+}
+.bz .bz-sr,.bz-vh{
+  position:absolute;
+  width:1px;height:1px;
+  padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);
+  white-space:nowrap;border:0;
+}
+/* ch → em: larghezze indipendenti dal font di ripiego (giro G2) */
+</style>
+<style>/* Benessere Zen · volti, dorsi e ventagli delle carte approvate. */
+.bz-tarocchi .tc,.bz-tarocchi .tc *{box-sizing:border-box}
+.bz-tarocchi .tc{--acc:#c9a96e;--gold:#c9a96e;--goldl:#e3cb95;--ink:#14110e;
+  width:var(--cw,140px);aspect-ratio:2/3;}
+.bz-tarocchi .tc__flip{position:relative;display:block;width:100%;height:100%;container-type:size;transform-style:preserve-3d;
+  transform:perspective(calc(var(--cw,140px) * 6)) rotateY(0deg);transition:transform var(--bz-dur-flip) var(--bz-ease-flip);transition-delay:var(--fd,0ms)}
+/* carta scelta (hover col mouse, fuoco da tastiera, tocco): esce dal mazzo e gira sull'asse Y mostrando il retro con le pietre */
+.bz-tarocchi .tc.is-active .tc__flip{transform:perspective(calc(var(--cw,140px) * 6)) rotateY(180deg)}
+.bz-tarocchi .tc__face{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  border-radius:4.5cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -12px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.5)}
+
+/* ---------- FRONTE ---------- */
+.bz-tarocchi .tc__front{color:var(--goldl);text-align:center;padding:9cqw 8cqw 8cqw;
+  background:
+   radial-gradient(70% 42% at 50% 40%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 72%),
+   radial-gradient(120% 70% at 50% 110%,rgba(201,169,110,.10),transparent 60%),
+   linear-gradient(180deg,#1d1915,#120f0c 70%,#0e0c0a);
+  border:1px solid rgba(201,169,110,.55)}
+/* un filetto interno (carte uniformate: niente rombi agli angoli, niente secondo filetto) */
+.bz-tarocchi .tc__front::before{content:"";position:absolute;inset:3.6cqw;border:1px solid rgba(201,169,110,.42);border-radius:2.6cqw;pointer-events:none}
+.bz-tarocchi .tc__num{position:relative;display:flex;align-items:center;justify-content:center;gap:3cqw;margin-top:1cqw;
+  font:400 9.5cqw/1 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);letter-spacing:.12em;color:var(--goldl)}
+.bz-tarocchi .tc__num::before,.bz-tarocchi .tc__num::after{content:"";width:9cqw;height:1px;background:linear-gradient(90deg,transparent,rgba(201,169,110,.8))}
+.bz-tarocchi .tc__num::after{transform:scaleX(-1)}
+/* marchio BZ (ensō e figura dal logo ufficiale, ricolorato con l'oro della carta via maschera) al posto del numero.
+   Maschera in linea (data URI, da build/logo_mask.py): da file:// le maschere esterne non si caricano */
+.bz-tarocchi .tc__bz{display:block;width:13.4cqw;height:12cqw;background:var(--goldl);--bz:url(data:image/png;base64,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);-webkit-mask:var(--bz) center/contain no-repeat;mask:var(--bz) center/contain no-repeat}
+/* il pozzo del simbolo è un contenitore: il disco (62% della carta) non supera mai la sua altezza. Sulle carte piccole (mobile),
+   dove pietre e cartiglio hanno corpi minimi in px, il disco si riduce invece di finire sopra il nome. --k = 1% della carta, ma limitato in altezza */
+.bz-tarocchi .tc__art{position:relative;flex:1 1 auto;display:grid;place-items:center;width:100%;min-height:0;margin:3cqw 0 2cqw;container-type:size;--k:min(1.2081cqw,1.6129cqh)}
+/* alone a due cerchi sottili dietro al simbolo */
+.bz-tarocchi .tc__art::before{content:"";position:absolute;width:calc(62*var(--k));aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(201,169,110,.38);box-shadow:0 0 0 calc(2.6*var(--k)) rgba(201,169,110,0),0 0 0 calc(3*var(--k)) rgba(201,169,110,.16)}
+.bz-tarocchi .tc__art::after{content:"";position:absolute;width:calc(76*var(--k));aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(201,169,110,.20) 0 .7deg,transparent .7deg 15deg);
+  -webkit-mask:radial-gradient(circle,transparent 63%,#000 64%,#000 70%,transparent 71%);mask:radial-gradient(circle,transparent 63%,#000 64%,#000 70%,transparent 71%)}
+.bz-tarocchi .tc__sym{position:relative;z-index:1;width:calc(40*var(--k));height:calc(40*var(--k));color:var(--goldl);
+  filter:drop-shadow(0 0 calc(3*var(--k)) color-mix(in srgb,var(--acc) 55%,transparent))}
+.bz-tarocchi .tc__sym svg,.bz-tarocchi .tc__sym img{display:block;width:100%;height:100%;object-fit:contain}
+/* cartiglio: largo fin quasi alla cornice interna (5–95cqw, la cornice è a 3,6cqw); dentro, almeno 2,5px di aria ai lati del nome */
+.bz-tarocchi .tc__cart{--cpad:max(2.5px,2.5cqw);position:relative;width:calc(100% + 6cqw);margin-inline:-3cqw;padding:3.4cqw var(--cpad) 3.2cqw;border-top:1px solid rgba(201,169,110,.5);border-bottom:1px solid rgba(201,169,110,.5)}
+.bz-tarocchi .tc__cart::before,.bz-tarocchi .tc__cart::after{content:"";position:absolute;left:50%;width:2.6cqw;height:2.6cqw;background:var(--goldl);transform:translate(-50%,-50%) rotate(45deg)}
+.bz-tarocchi .tc__cart::before{top:0}.bz-tarocchi .tc__cart::after{top:100%}
+.bz-tarocchi .tc__motto{display:block;margin-top:1.6cqw;font:italic 400 7.4cqw/1.2 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);color:rgba(227,203,149,.82)}
+.bz-tarocchi.no-motti .tc__motto{display:none}
+/* pietre: 10px; su carte sotto i ~72px scenderebbero fino a 7cqw per restare dentro la carta (oggi la carta più piccola è 79,5px: sempre 10px) */
+/* ---------- RETRO v3 (19/11 23:30, ultimo giro): griglia vera ----------
+   Unità u = 4% della larghezza della carta (cqw del flipper). Cornice doppia a distanze costanti: bordo → filetto a 1u → filetto a 1,5u.
+   Margine interno M uguale sui 4 lati (2,5u desktop, 2u mobile). Colonna: sigillo in alto a M dal bordo, firma «Benessere Zen» in basso a M dal bordo;
+   in mezzo il gruppo nome · filetto con punto · 3 pietre · filetto · motto, centrato in verticale nello spazio tra sigillo e firma, con un solo passo g tra gli elementi.
+   Corpi misurati sulla carta ingrandita (--sa): a schermo nome ≥ 10,5px, pietre ≥ 10px, motto ≥ 9,5px. */
+.bz-tarocchi .tc__back{--u:4cqw;--m:calc(var(--u) * 2.5);--g:calc(var(--u) * 1.2);transform:rotateY(180deg);justify-content:space-between;align-items:center;
+  padding:var(--m);color:var(--goldl);text-align:center;
+  background:
+   radial-gradient(70% 38% at 50% 50%,rgba(227,203,149,.10),transparent 72%),
+   repeating-linear-gradient(45deg,rgba(201,169,110,.075) 0 1px,transparent 1px 7cqw),
+   repeating-linear-gradient(-45deg,rgba(201,169,110,.075) 0 1px,transparent 1px 7cqw),
+   linear-gradient(180deg,var(--back1,#1c1712),var(--back2,#0f0d0b));
+  border:1px solid rgba(201,169,110,.55)}
+.bz-tarocchi .deck--senti .tc__back{--back1:#3a1621;--back2:#1d0a10}
+.bz-tarocchi .deck--des .tc__back{--back1:#18233d;--back2:#0b111f}
+.bz-tarocchi .tc__back::before{content:"";position:absolute;inset:var(--u);border:1px solid rgba(227,203,149,.45);border-radius:calc(var(--u) * .65);pointer-events:none}
+.bz-tarocchi .tc__back::after{content:"";position:absolute;inset:calc(var(--u) * 1.5);border:1px solid rgba(201,169,110,.18);border-radius:calc(var(--u) * .4);pointer-events:none}
+.bz-tarocchi .tc__back > *{position:relative;flex:0 0 auto}
+.bz-tarocchi .tc__back .tc__seal{display:block;width:28cqw;filter:drop-shadow(0 0 3cqw rgba(227,203,149,.16))}
+.bz-tarocchi .tc__back .tc__seal img{display:block;width:100%;height:auto}
+.bz-tarocchi .tc__bgroup{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--g);width:100%;min-height:0}
+.bz-tarocchi .tc__bname{display:block;white-space:pre-line;text-wrap:balance;
+  font:500 max(calc(10.5px / var(--sa,1)),min(11.7cqw,calc(86cqw / 6.75)))/1.1 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);letter-spacing:.01em;color:var(--goldl)}
+.bz-tarocchi .tc__brule{display:block;position:relative;flex:0 0 auto;width:calc(var(--u) * 11);height:1px;background:linear-gradient(90deg,transparent,rgba(227,203,149,.85),transparent)}
+.bz-tarocchi .tc__brule::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u) * .6);height:calc(var(--u) * .6);background:var(--goldl);transform:translate(-50%,-50%) rotate(45deg)}
+.bz-tarocchi .tc__brule--plain{width:calc(var(--u) * 7);background:linear-gradient(90deg,transparent,rgba(227,203,149,.6),transparent)}
+.bz-tarocchi .tc__brule--plain::after{content:none}
+.bz-tarocchi .tc__stones{display:flex;flex-direction:column;align-items:center;
+  font:500 max(calc(10px / var(--sa,1)),7cqw)/1.18 var(--sans,Figtree,"Figtree Fallback",Arial,sans-serif);letter-spacing:.01em;color:#eee7db;text-wrap:balance;hyphens:none;overflow-wrap:normal}
+.bz-tarocchi .tc__stones{opacity:0;transition:opacity var(--bz-dur-menu) ease}
+.bz-tarocchi .tc.is-active .tc__stones{opacity:1;transition-delay:calc(var(--fd,0ms) + var(--face-swap))}
+.bz-tarocchi .tc__stones > span{display:block}
+.bz-tarocchi .tc__stones > span + span::before{content:"";display:block;width:calc(var(--u) * .45);height:calc(var(--u) * .45);margin:calc(var(--u) * .4) auto;background:rgba(227,203,149,.8);transform:rotate(45deg)}
+.bz-tarocchi .tc__bmotto{display:block;font:italic 400 max(calc(9.5px / var(--sa,1)),6.4cqw)/1.18 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);color:rgba(227,203,149,.85);text-wrap:balance}
+.bz-tarocchi .tc__brand{display:block;font:400 max(calc(6.5px / var(--sa,1)),4.4cqw)/1 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);letter-spacing:.3em;padding-left:.3em;white-space:nowrap;text-transform:uppercase;color:rgba(227,203,149,.62)}
+@media (max-width:767.98px){
+  .bz-tarocchi .tc__back{--m:calc(var(--u) * 2);--g:calc(var(--u) * .85)}
+  .bz-tarocchi .tc__back .tc__seal{width:20cqw}
+  .bz-tarocchi .tc__stones{line-height:1.1}
+  .bz-tarocchi .tc__stones > span + span::before{margin:calc(var(--u) * .22) auto}
+  .bz-tarocchi .tc__back{--g:calc(var(--u) * .75)}
+  .bz-tarocchi .tc__back .tc__seal{width:17cqw}
+  .bz-tarocchi .tc__bname{font-size:min(calc(13.5px / var(--sa,1)),calc((100cqw - var(--u) * 3) / 6.4));line-height:1.02;letter-spacing:0;margin-inline:calc(var(--u) * -.5)}
+  .bz-tarocchi .tc__bmotto{margin-inline:calc(var(--u) * -.5)}
+}
+
+/* ---------- stati: alone della carta attiva ---------- */
+.bz-tarocchi .tc__glow{position:absolute;inset:-1px;border-radius:7px;pointer-events:none;opacity:0;transition:opacity var(--glow-duration) ease;
+  box-shadow:0 0 0 1px rgba(227,203,149,.9),0 0 26px 2px color-mix(in srgb,var(--acc) 55%,rgba(201,169,110,.5)),0 24px 44px -14px rgba(0,0,0,.9)}
+/* l'alone non gira con la carta: si accende a metà flip e si spegne subito quando la carta viene lasciata */
+.bz-tarocchi .tc.is-active .tc__glow{opacity:1;transition:opacity var(--glow-duration) ease calc(var(--fd,0ms) + var(--bz-dur-flip) * .36)}
+/* reduced motion: niente flip, il retro compare in dissolvenza sopra il fronte */
+@media (prefers-reduced-motion:reduce){
+  .bz-tarocchi .tc__flip,.bz-tarocchi .tc.is-active .tc__flip{transform:none!important;transition:none!important}
+  .bz-tarocchi .tc__glow,.bz-tarocchi .tc__stones{transition:none!important}
+  .bz-tarocchi .tc__back{transform:none;opacity:0;transition:opacity var(--bz-dur-toast) ease}
+  .bz-tarocchi .tc.is-active .tc__back{opacity:1}
+}
+
+/* ---------- incisioni PD (default): oro su trasparente, riempiono il pozzo del simbolo ---------- */
+.bz-tarocchi .tc__sym--art{width:calc(66*var(--k));height:calc(66*var(--k));filter:none}
+.bz-tarocchi .tc__sym--art img{width:100%;height:100%;object-fit:contain;
+  filter:brightness(1.16) drop-shadow(0 0 calc(3*var(--k)) color-mix(in srgb,var(--acc) 30%,transparent))}
+/* lastre a tratto rado: a misura di ventaglio il segno si perde, due ombre da 0,6 px lo ispessiscono senza ridisegnare.
+   Le lastre piene (leone, sole, mano, grano…) restano senza: ispessite si impastano. */
+.bz-tarocchi .tc__sym--art img:is(.tc__art-image--amore,.tc__art-image--comunicazione,.tc__art-image--purificazione,.tc__art-image--confusione,.tc__art-image--serenita){
+  filter:brightness(1.22) drop-shadow(0 0 .6px #e3cb95) drop-shadow(0 0 .6px #e3cb95) drop-shadow(0 0 calc(3*var(--k)) color-mix(in srgb,var(--acc) 30%,transparent))}
+
+/* ---------- PALETTE DEI DISCHI: unica fonte delle 16 tinte ----------
+   Una famiglia sola: OKLCH con stessa luminosità (L .38) e croma contenuta (.045–.055), toni gioiello smorzati
+   che stanno su #141312 senza spegnere l'oro #c9a96e. Cambia solo la tinta, legata alle pietre della carta.
+   Le due carte nuove (Insicurezza, Senso di blocco) stanno nella stessa banda. I due neutri (Protezione carbone, Purificazione perla) restano nella stessa banda di luminosità. */
+.bz-tarocchi,.bz-tarocchi .tc{
+  --disc-agitazione:     oklch(0.38 0.055 335); /* ametista, rodonite */
+  --disc-tristezza:      oklch(0.38 0.055  62); /* citrino, ambra */
+  --disc-paura:          oklch(0.38 0.040 115); /* quarzo fumé, malachite: oliva fumé */
+  --disc-confusione:     oklch(0.38 0.050 232); /* cianite, calcite blu */
+  --disc-amore:          oklch(0.38 0.055   8); /* quarzo rosa, kunzite */
+  --disc-abbondanza:     oklch(0.38 0.050 158); /* avventurina, giada */
+  --disc-gioia:          oklch(0.38 0.055  88); /* pietra del sole, opale giallo */
+  --disc-protezione:     oklch(0.35 0.012 265); /* tormalina, ossidiana, onice: carbone */
+  --disc-serenita:       oklch(0.38 0.050 195); /* amazzonite, crisocolla */
+  --disc-coraggio:       oklch(0.38 0.055  40); /* occhio di tigre, corniola, diaspro rosso */
+  --disc-concentrazione: oklch(0.38 0.050 282); /* fluorite, sodalite */
+  --disc-comunicazione:  oklch(0.38 0.055 258); /* lapislazzuli, acquamarina */
+  --disc-intuizione:     oklch(0.38 0.045 308); /* labradorite, pietra di luna */
+  --disc-purificazione:  oklch(0.39 0.016  85); /* selenite, quarzo latteo: perla */
+  --disc-insicurezza:    #543e1f;               /* diaspro giallo, calcite miele, septaria: miele (disco dell'asset) */
+  --disc-blocco:         #314a32;               /* unakite, ossidiana neve, avventurina arancione: verde unakite (disco dell'asset) */
+}
+.bz-tarocchi .tc--agitazione{--acc:var(--disc-agitazione)}.bz-tarocchi .tc--tristezza{--acc:var(--disc-tristezza)}.bz-tarocchi .tc--paura{--acc:var(--disc-paura)}
+.bz-tarocchi .tc--confusione{--acc:var(--disc-confusione)}.bz-tarocchi .tc--amore{--acc:var(--disc-amore)}.bz-tarocchi .tc--abbondanza{--acc:var(--disc-abbondanza)}
+.bz-tarocchi .tc--gioia{--acc:var(--disc-gioia)}.bz-tarocchi .tc--protezione{--acc:var(--disc-protezione)}.bz-tarocchi .tc--serenita{--acc:var(--disc-serenita)}
+.bz-tarocchi .tc--coraggio{--acc:var(--disc-coraggio)}.bz-tarocchi .tc--concentrazione{--acc:var(--disc-concentrazione)}.bz-tarocchi .tc--comunicazione{--acc:var(--disc-comunicazione)}
+.bz-tarocchi .tc--intuizione{--acc:var(--disc-intuizione)}.bz-tarocchi .tc--purificazione{--acc:var(--disc-purificazione)}
+.bz-tarocchi .tc--insicurezza{--acc:var(--disc-insicurezza)}.bz-tarocchi .tc--blocco{--acc:var(--disc-blocco)}
+/* il disco: tinta piena al centro, che scende verso il nero del tavolo al bordo */
+.bz-tarocchi .tc__art::before{background:radial-gradient(circle at 50% 40%,var(--acc) 0,color-mix(in oklab,var(--acc) 62%,#141312) 72%,color-mix(in oklab,var(--acc) 40%,#141312) 100%)}
+/* Concentrazione (sparviero, Bewick 1797): sagoma orizzontale; -12° la fa leggere appollaiata e attenta, non distesa */
+.bz-tarocchi .tc__sym--art img.tc__art-image--concentrazione{transform:rotate(-12deg) scale(1.04)}
+
+
+
+/* ---------- FRONTE pieno (19/11, riferimento di Michael ricerca/iphone-michael-2158/rif-arco-michael.png), tutte le larghezze ----------
+   Carta 2:3, disco grande (74% della larghezza), nome subito sotto, nessuna area pietre (le pietre sono sul retro).
+   Cartiglio largo fin quasi alla cornice interna: «Concentrazione» intero a 9,5px da 78px di carta (decks.js non scende sotto i 78px). */
+.bz-tarocchi .tc__front{padding:7cqw 4cqw 6cqw}
+.bz-tarocchi .tc__front .tc__num{margin-top:0}
+/* disco 74cqw della carta: l'area è larga 92cqw, quindi 74/92 = 80,4% dell'area = 62k con k = 1,2973cqw (dell'area);
+   l'area prende l'altezza che avanza (almeno 78cqw) e il disco ci sta al centro */
+.bz-tarocchi .tc__art{flex:1 1 78cqw;margin:1.5cqw 0 1cqw;--k:min(1.2973cqw,1.6129cqh)}
+.bz-tarocchi .tc__cart{--cpad:1.5cqw;width:100%;margin-inline:0;padding:2.6cqw var(--cpad) 2.6cqw}
+
+/* 19/11 23:10: su mobile la carta è 3:5 come nel riferimento di Michael (ricerca/iphone-michael-2302/riferimento.png, Gioia 146×242) */
+@media (max-width:767.98px){.bz-tarocchi .deck .tc{aspect-ratio:3/5}}
+
+/* 19/11 23:10 · fix iOS Safari: sulla carta girata l'incisione del fronte restava visibile sul retro.
+   1) backface nascosto anche sui figli (WebKit non lo eredita sugli strati composti come img con filter) e preserve-3d col prefisso;
+   2) rete di sicurezza: a metà rotazione (90°: con la curva cubic-bezier(.3,.7,.2,1) da la faccia cambia a circa il 19,3% della durata, dopo il ritardo --fd) il fronte sparisce a scatto e il retro compare, al ritorno l'inverso.
+   Solo opacity/visibility a scatto, nessuna nuova animazione. */
+.bz-tarocchi .tc__flip{-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.bz-tarocchi .tc__face,.bz-tarocchi .tc__face *{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bz-tarocchi .tc__front{transition:opacity 0s linear var(--face-swap),visibility 0s linear var(--face-swap)}
+.bz-tarocchi .tc__back{opacity:0;visibility:hidden;transition:opacity 0s linear var(--face-swap),visibility 0s linear var(--face-swap)}
+.bz-tarocchi .tc.is-active .tc__front{opacity:0;visibility:hidden;transition-delay:calc(var(--fd,0ms) + var(--face-swap)),calc(var(--fd,0ms) + var(--face-swap))}
+.bz-tarocchi .tc.is-active .tc__back{opacity:1;visibility:visible;transition-delay:calc(var(--fd,0ms) + var(--face-swap)),calc(var(--fd,0ms) + var(--face-swap))}
+@media (prefers-reduced-motion:reduce){
+  .bz-tarocchi .tc__front,.bz-tarocchi .tc.is-active .tc__front{opacity:1;visibility:visible;transition:none}
+  .bz-tarocchi .tc__back{visibility:visible;opacity:0;transition:opacity var(--bz-dur-toast) ease}
+  .bz-tarocchi .tc.is-active .tc__back{opacity:1;transition:opacity var(--bz-dur-toast) ease}
+}
+
+/* ---------- ultimo giro (19/11 23:30): incisioni più luminose e piene, nomi più marcati ----------
+   Incisioni: stesse lastre RWS (nessun asset nuovo); l'immagine passa da 66k a 71k (il disegno occupa ~84% del diametro del disco)
+   ed è ritagliata sul cerchio del disco; oro più brillante e contrastato con un filo di luce che ispessisce il segno. */
+.bz-tarocchi .tc__sym--art{width:calc(71*var(--k));height:calc(71*var(--k));clip-path:circle(calc(31*var(--k)) at 50% 50%)}
+.bz-tarocchi .tc .tc__sym--art img{filter:brightness(1.32) contrast(1.18) saturate(1.15) drop-shadow(0 0 .45px rgba(255,236,180,.95)) drop-shadow(0 0 calc(2.2*var(--k)) rgba(227,203,149,.34))}
+.bz-tarocchi .tc .tc__sym--art img:is(.tc__art-image--amore,.tc__art-image--comunicazione,.tc__art-image--purificazione,.tc__art-image--confusione,.tc__art-image--serenita){
+  filter:brightness(1.36) contrast(1.18) saturate(1.15) drop-shadow(0 0 .6px #f3dfa6) drop-shadow(0 0 .6px #f3dfa6) drop-shadow(0 0 calc(2.2*var(--k)) rgba(227,203,149,.34))}
+/* Titolo del fronte: il cartiglio riserva sempre lo spazio per due righe. */
+.bz-tarocchi .tc__title {
+  display: block;
+  align-content: center;
+  --title-current-width: max(100%, var(--title-min-width, 0px));
+  width: var(--title-current-width);
+  height: 2.3em;
+  margin-inline: calc((100% - var(--title-current-width)) / 2);
+  font: 400 var(--bz-fs-xs)/1.15 var(--serif);
+  letter-spacing: 0;
+  color: #fbf4e4;
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+  white-space: pre-line;
+  text-wrap: balance;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+/* RETRO · stessa carta del fronte: stesso bordo esterno, stesso filetto interno (3,6cqw, raggio 2,6cqw), stesso raggio.
+   Unità unica u = 3,6cqw (lo spazio cornice-bordo del fronte). Margine dal filetto al contenuto = 1u su tutti e 4 i lati
+   (padding 2u dal bordo). Colonna: sigillo in alto, gruppo al centro dello spazio che resta (aria uguale sopra e sotto),
+   firma in basso, speculare al sigillo. Passi del gruppo = g (0,75u mobile, 1u desktop); decks.js stringe prima il motto,
+   poi g, solo se il gruppo non ci sta. Corpi a schermo (÷ --sa, la scala della carta scelta): nome 13,5px mobile / 20px desktop,
+   pietre 10 / 12px, motto 9,5 / 11px. */
+.bz-tarocchi .tc__back{--u:3.6cqw;--g:var(--u);--pad:calc(var(--u) * 2);padding:var(--pad);justify-content:space-between;
+  background:
+   radial-gradient(70% 38% at 50% 50%,rgba(227,203,149,.10),transparent 72%),
+   repeating-linear-gradient(45deg,rgba(201,169,110,.075) 0 1px,transparent 1px 7cqw),
+   repeating-linear-gradient(-45deg,rgba(201,169,110,.075) 0 1px,transparent 1px 7cqw),
+   linear-gradient(180deg,var(--back1,#1c1712),var(--back2,#0f0d0b));
+  border:1px solid rgba(201,169,110,.55)}
+.bz-tarocchi .tc__back::before{inset:3.6cqw;border:1px solid rgba(201,169,110,.42);border-radius:2.6cqw}
+.bz-tarocchi .tc__back::after{content:"";position:absolute;inset:-10%;z-index:2;border:0;border-radius:0;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 28%,rgba(245,224,170,.14) 45%,rgba(255,248,224,.26) 50%,rgba(245,224,170,.10) 55%,transparent 72%);
+  transform:translateX(-125%) skewX(-8deg)}
+@media (prefers-reduced-motion:no-preference){
+  .bz-tarocchi .tc.is-active .tc__back::after{
+    animation:bz-foil-sheen 720ms var(--bz-ease-reveal,cubic-bezier(.22,1,.36,1)) calc(var(--fd,0ms) + var(--face-swap) + 30ms) both;
+  }
+}
+@keyframes bz-foil-sheen{
+  0%{opacity:0;transform:translateX(-125%) skewX(-8deg)}
+  25%{opacity:1}
+  100%{opacity:0;transform:translateX(125%) skewX(-8deg)}
+}
+.bz-tarocchi .tc__back .tc__seal{width:24cqw;filter:drop-shadow(0 0 2cqw rgba(227,203,149,.18))}
+.bz-tarocchi .tc__bgroup{gap:var(--g);width:100%;margin:0}
+.bz-tarocchi .tc__bname{margin:0;font:400 calc(20px / var(--sa,1))/1.06 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);letter-spacing:0;color:var(--goldl);white-space:pre;text-wrap:balance}
+.bz-tarocchi .tc__brule{width:calc(var(--u) * 7);height:1px;margin:0}
+.bz-tarocchi .tc__brule::after{width:calc(var(--u) * .5);height:calc(var(--u) * .5)}
+.bz-tarocchi .tc__brule--plain{width:calc(var(--u) * 4.5)}
+.bz-tarocchi .tc__stones{font:500 calc(12px / var(--sa,1))/1.18 var(--sans,Figtree,"Figtree Fallback",Arial,sans-serif);letter-spacing:0}
+.bz-tarocchi .tc__stones > span + span::before{width:calc(var(--u) * .35);height:calc(var(--u) * .35);margin:calc(var(--u) * .3) auto}
+.bz-tarocchi .tc__bmotto{margin:0;font:italic 400 calc(11px * var(--mk,1) / var(--sa,1))/1.18 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif)}
+.bz-tarocchi .tc__brand{font-size:calc(7px / var(--sa,1))}
+@media (max-width:767.98px){
+  .bz-tarocchi .tc__back{--g:calc(var(--u) * .75)}
+  .bz-tarocchi .tc__back .tc__seal{width:24cqw}
+  .bz-tarocchi .tc__bname{font-size:calc(13.5px / var(--sa,1));line-height:1.04;margin:0}
+  .bz-tarocchi .tc__stones{font-size:calc(10px / var(--sa,1));line-height:1.15}
+  .bz-tarocchi .tc__stones > span + span::before{margin:calc(var(--u) * .25) auto}
+  .bz-tarocchi .tc__bmotto{font-size:calc(9.5px * var(--mk,1) / var(--sa,1));margin:0}
+  .bz-tarocchi .tc__brand{font-size:calc(6.5px / var(--sa,1))}
+}
+
+/* ==========================================================================
+   Benessere Zen · mazzi delle intenzioni: due pannelli come «La storia» e «Le pietre e il resto» di Chi siamo
+   (mockup-v411c/chi-siamo.html, .split.story). Approvati da Michael (v3, 19/11/2026).
+   Pannello: raggio 28px, bordo 1px rgba(238,231,219,.11), fondo --tint a 120°, min-height 330, 6vw tra i pannelli, margini laterali della home.
+   Colonna testo (40%): padding 32px 4vw, testo centrato in verticale, sfumatura verso il mazzo (transparent 60% → --tint-end).
+   Colonna mazzo (60%): al posto della foto, cielo a puntini sul colore del dorso, velo rgba(13,12,11,.18) e sfumatura verso il testo
+   (--tint-end → transparent 35%). Lati alternati: «Come ti senti» testo a sinistra, «Cosa desideri» mazzo a sinistra.
+   Una colonna (sotto 768px, o se la carta a due colonne verrebbe < 100px): testo sopra, mazzo sotto.
+   Le facce delle carte sono in cards.css. Animazioni solo transform e opacity.
+   ========================================================================== */
+/* margini laterali: quelli della home (var(--side), 20/28px), così i pannelli stanno in colonna con hero, «I più scelti», FAQ.
+   (Chi siamo usa 1,7vw: in home darebbe 14/17/24px e i pannelli uscirebbero dalla colonna di 6–11px.) */
+.bz-tarocchi{
+  --serif:var(--bz-font-serif,Baskervville,"Baskervville Fallback",Georgia,serif);
+  --sans:var(--bz-font-sans,Figtree,"Figtree Fallback",Arial,sans-serif);
+  --title-duration:calc(var(--bz-dur-large) + 20ms);
+  --glow-duration:calc(var(--bz-dur-hover) * 2);
+  --face-swap:calc(var(--bz-dur-flip) * .193);
+  position:relative;
+  padding:0;
+}
+.bz-tarocchi .tar-table{display:flex;flex-direction:column;gap:6vw}
+.bz-tarocchi .deck{position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);min-width:0;min-height:330px;
+  border-radius:28px;border:1px solid rgba(238,231,219,.11);overflow:hidden;isolation:isolate;background:var(--tint)}
+.bz-tarocchi .deck--des{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+/* tinte: stessa luminosità di .history e .stones di Chi siamo, virate sui dorsi (bordeaux #3a1621→#1d0a10, blu notte #18233d→#0b111f) */
+.bz-tarocchi .deck--senti{--tint:linear-gradient(120deg,#26141a 0%,#2e171d 60%,#1f1115 100%);--tint-end:#2e171d;--sky:linear-gradient(120deg,#3a1621,#1d0a10)}
+.bz-tarocchi .deck--des{--tint:linear-gradient(120deg,#171b24 0%,#1b202d 55%,#14161e 100%);--tint-end:#1b202d;--sky:linear-gradient(120deg,#18233d,#0b111f)}
+/* testo */
+.bz-tarocchi .deck__head{grid-column:1;grid-row:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;
+  padding:32px 4vw;text-align:left;background:linear-gradient(90deg,transparent 60%,var(--tint-end)),var(--tint)}
+.bz-tarocchi .deck--des .deck__head{grid-column:2;background:linear-gradient(270deg,transparent 60%,var(--tint-end)),var(--tint)}
+.bz-tarocchi .deck__head h2{margin:0;font:400 clamp(30px,3vw,44px)/1.1 var(--serif,Baskervville,"Baskervville Fallback",Georgia,serif);color:var(--ivory,#eee7db)}
+.bz-tarocchi .deck__head h2 em{color:var(--gold,#c9a96e);font-style:italic}
+.bz-tarocchi .deck__head p{margin:16px 0 0;max-width:48em;font:400 clamp(16px,1.25vw,18px)/1.55 var(--sans,Figtree,"Figtree Fallback",Arial,sans-serif);color:var(--ivory2,#cdc4b4)}
+/* link come «Vedi tutto →» della home (.bz-sh-more) */
+.bz-tarocchi .deck__more{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:10px;color:var(--goldl,#e3cb95);
+  font:500 14px var(--sans,Figtree,"Figtree Fallback",Arial,sans-serif);text-decoration:none;white-space:nowrap}
+.bz-tarocchi .deck__more:hover{color:var(--ivory,#eee7db)}
+.bz-tarocchi .deck__more:focus-visible{outline:2px solid #f3e2b6;outline-offset:4px;border-radius:4px}
+/* mazzo: il cielo a puntini prende il posto della foto */
+.bz-tarocchi .deck__body{grid-column:2;grid-row:1;position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px 0;
+  background:url("https://benesserezen.shop/cdn/shop/t/32/assets/bz-tarot-cielo-punti-a.svg") 0 0/523px 467px repeat,url("https://benesserezen.shop/cdn/shop/t/32/assets/bz-tarot-cielo-punti-b.svg") 137px 211px/811px 613px repeat,var(--sky)}
+.bz-tarocchi .deck--des .deck__body{grid-column:1}
+.bz-tarocchi .deck__body::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(13,12,11,.18)}
+.bz-tarocchi .deck__body::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,var(--tint-end),transparent 35%)}
+.bz-tarocchi .deck--des .deck__body::after{background:linear-gradient(270deg,var(--tint-end),transparent 35%)}
+.bz-tarocchi .deck__stage,.bz-tarocchi .deck__actions{position:relative;z-index:1}
+.bz-tarocchi .deck__stage{height:var(--stage-h,330px);touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.bz-tarocchi .deck__fan{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.bz-tarocchi .deck__fan .tc{margin:0;padding:0;list-style:none}
+.bz-tarocchi .deck__fan .tc{position:absolute;left:calc(50% - var(--cw) / 2);top:var(--top,40px);transform-origin:50% 50%;
+  transition:transform var(--bz-dur-fan) var(--bz-ease-enter),opacity var(--title-duration) ease;transition-delay:var(--d,0ms);will-change:transform}
+.bz-tarocchi .deck:not(.is-live) .tc{will-change:auto}
+.bz-tarocchi .tc__hit{position:absolute;inset:0;display:block;border-radius:7px;color:inherit;text-decoration:none;outline:none}
+.bz-tarocchi .tc__hit:focus-visible{outline:2px solid #f3e2b6;outline-offset:5px}
+/* titoli delle carte coperte: scivolano a sinistra nella striscia scoperta (mazzo aperto); la carta attiva torna centrata */
+.bz-tarocchi .deck .tc__title{transition:transform var(--title-duration) var(--bz-ease-enter)}
+.bz-tarocchi .deck.is-open .tc:not(.is-active) .tc__title {
+  --title-current-width: var(--title-width, 100%);
+  transform: translateX(var(--tx, 0px));
+}
+/* «Apri la carta» (touch): spazio sempre riservato, niente salti di layout */
+.bz-tarocchi .deck__actions{display:flex;justify-content:center;align-items:center;min-height:56px;margin-top:12px;padding-bottom:4px}
+.bz-tarocchi .deck__open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;
+  background:var(--goldl,#e3cb95);color:#16130f;font:600 14px/1 var(--sans);text-decoration:none;white-space:nowrap;
+  opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity var(--bz-dur-ui) ease,transform var(--bz-dur-ui) ease;box-shadow:0 10px 26px -10px rgba(227,203,149,.55)}
+.bz-tarocchi .deck.has-sel .deck__open{opacity:1;transform:none;pointer-events:auto}
+.bz-tarocchi .deck__open:focus-visible{outline:2px solid #f3e2b6;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.bz-tarocchi .deck__actions{display:none}}
+@media (768px <= width < 1280px) {
+  .bz-tarocchi .deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bz-tarocchi :is(.deck--des, .deck--senti) .deck__head {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 36px 36px 8px;
+    background: var(--tint);
+  }
+  .bz-tarocchi .deck__head p {
+    max-width: 38em;
+  }
+  .bz-tarocchi :is(.deck--des, .deck--senti) .deck__body {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 20px 20px 28px;
+  }
+  .bz-tarocchi :is(.deck--des, .deck--senti) .deck__body::after {
+    background: linear-gradient(180deg, var(--tint-end), transparent 28%);
+  }
+  .bz-tarocchi .deck .tc__title {
+    width: 100%;
+    height: auto;
+    margin-inline: 0;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-wrap: nowrap;
+    overflow: visible;
+  }
+  .bz-tarocchi .deck.is-open .tc:not(.is-active) .tc__title {
+    transform: none;
+  }
+}
+/* una colonna: testo sopra e mazzo sotto, padding e sfumature come Chi siamo sotto i 600px (girate: qui il mazzo sta sotto) */
+.bz-tarocchi.tar-1col .deck,.bz-tarocchi.tar-1col .deck--des{grid-template-columns:minmax(0,1fr)}
+.bz-tarocchi.tar-1col .deck__head,.bz-tarocchi.tar-1col .deck--des .deck__head{grid-column:1;grid-row:1;padding:26px 24px 30px;background:linear-gradient(0deg,var(--tint-end),transparent 40%),var(--tint)}
+.bz-tarocchi.tar-1col .deck__body,.bz-tarocchi.tar-1col .deck--des .deck__body{grid-column:1;grid-row:2;padding:10px 0 22px}
+.bz-tarocchi.tar-1col .deck__body::after,.bz-tarocchi.tar-1col .deck--des .deck__body::after{background:linear-gradient(180deg,var(--tint-end),transparent 35%)}
+@media (max-width:767.98px){
+  .bz-tarocchi .tar-table{gap:54px}
+  .bz-tarocchi .deck__more{font-size:13px}
+  .bz-tarocchi .tc__cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: calc(2.3em + 5.2cqw);
+  }
+  .bz-tarocchi .deck .tc__title,
+  .bz-tarocchi .deck.is-open .tc:not(.is-active) .tc__title {
+    width: max-content;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    font-size: var(--bz-mobile-title-size, 11px);
+    letter-spacing: -.03em;
+    text-align: center;
+    white-space: nowrap;
+    text-wrap: nowrap;
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow: visible;
+    transform: none;
+  }
+}
+.bz-tarocchi .tar-credit{margin:18px 0 0;text-align:center;font:400 12px/1.4 var(--sans);color:var(--mute,#958d7f)}
+.bz-tarocchi .tar-credit a{color:inherit}
+.bz-tarocchi .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.bz-tarocchi .tar-toast{position:fixed;z-index:999;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:12px;
+  background:#efe4cc;color:#17130f;font:500 14px/1.3 var(--sans);box-shadow:0 14px 30px rgba(0,0,0,.5);transition:opacity var(--bz-dur-toast),transform var(--bz-dur-toast);pointer-events:none;max-width:90vw}
+.bz-tarocchi .tar-toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+  .bz-tarocchi .deck__fan .tc,.bz-tarocchi .deck__open,.bz-tarocchi .deck .tc__title,.bz-tarocchi .deck .tc__title *{transition:none!important}
+}
+</style>
+<style>/* ===== bz-pick · selezione + aggiunta al carrello (Rituale, Cielo e Scheda prodotto) ===== */
+.bz-pick{
+  --pk-ink:var(--bz-text,#eee7db);
+  --pk-ink-2:var(--bz-text-2,#cdc4b4);
+  --pk-mute:var(--bz-text-3,#958d7f);
+  --pk-on:var(--bz-bg,#141312);
+  --pk-line:var(--bz-line-divider,rgba(238,231,219,.12));
+  --pk-line-on:rgba(238,231,219,.62);
+  --pk-fill-on:rgba(238,231,219,.06);
+  --pk-off:.55;
+  --pk-thumb:64px;
+  container-type:inline-size;container-name:bz-pick;
+  display:grid;gap:16px;min-width:0;text-align:start;box-sizing:border-box;
+  font-family:var(--bz-font-sans,Figtree,Arial,sans-serif);color:var(--pk-ink);
+}
+.bz-pick__rows{display:grid;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.bz-pick__row{
+  position:relative;display:grid;align-items:center;box-sizing:border-box;
+  grid-template-columns:24px var(--pk-thumb) minmax(0,1fr) auto;
+  grid-template-areas:"box thumb text price";
+  column-gap:12px;
+  min-height:92px;padding:12px 14px;border-radius:16px;cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--pk-line);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform var(--bz-dur-press,100ms) var(--bz-ease-standard,ease-out);
+}
+/* stato selezionato: bordo deciso + fondo, in dissolvenza (solo opacity) */
+.bz-pick__row::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1.5px var(--pk-line-on);background:var(--pk-fill-on);
+  opacity:0;transition:opacity 200ms var(--bz-ease-standard,ease-out);
+}
+.bz-pick__row:has(.bz-pick__input:checked)::after{opacity:1}
+.bz-pick__row:active{transform:scale(.98)}
+.bz-pick__row.is-out{cursor:default}
+.bz-pick__row.is-out:active{transform:none}
+/* casella */
+.bz-pick__box{grid-area:box;position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--pk-ink-2);isolation:isolate}
+.bz-pick__box::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--pk-ink);z-index:-1;opacity:0;transform:scale(.6);transition:opacity 180ms ease,transform 180ms var(--bz-ease-enter,ease-out)}
+.bz-pick__box svg{width:16px;height:16px;color:var(--pk-on);opacity:0;transform:scale(.6);transition:opacity 180ms ease,transform 180ms var(--bz-ease-enter,ease-out)}
+.bz-pick__input:checked+.bz-pick__box::before,.bz-pick__input:checked+.bz-pick__box svg{opacity:1;transform:scale(1)}
+.bz-pick__input:focus-visible+.bz-pick__box{outline:2px solid var(--bz-gold,#c9a96e);outline-offset:3px}
+/* foto + testo: pieni se scelti, tenui se no */
+.bz-pick__thumb{grid-area:thumb;display:block;width:var(--pk-thumb);aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bz-surface-2,#29261f);transition:opacity 200ms ease}
+.bz-pick__thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.bz-pick__text{grid-area:text;display:flex;flex-direction:column;gap:2px;min-width:0;transition:opacity 200ms ease}
+.bz-pick__role{font:500 12px/16px var(--bz-font-sans,Figtree,Arial,sans-serif);letter-spacing:.02em;color:var(--pk-mute)}
+.bz-pick__name{font:500 15px/20px var(--bz-font-sans,Figtree,Arial,sans-serif);color:var(--pk-ink);overflow-wrap:normal;word-break:normal;hyphens:manual;-webkit-hyphens:manual}
+.bz-pick__sub{font:400 13px/18px var(--bz-font-sans,Figtree,Arial,sans-serif);color:var(--pk-mute);overflow-wrap:break-word}
+.bz-pick__price{grid-area:price;font:400 18px/22px var(--bz-font-serif,Baskervville,Georgia,serif);font-variant-numeric:lining-nums;color:var(--pk-ink);text-align:end;white-space:nowrap;transition:opacity 200ms ease}
+.bz-pick__row:has(.bz-pick__input:not(:checked)) :is(.bz-pick__thumb,.bz-pick__text,.bz-pick__price){opacity:var(--pk-off)}
+.bz-pick__row.is-out :is(.bz-pick__thumb,.bz-pick__text,.bz-pick__price){opacity:.4}
+.bz-pick__row.is-out .bz-pick__box{visibility:hidden}
+/* totale */
+.bz-pick__foot{display:grid;gap:14px}
+.bz-pick__sum{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;min-height:28px;padding:0 4px}
+.bz-pick__count{white-space:nowrap;font:500 14px/20px var(--bz-font-sans,Figtree,Arial,sans-serif);color:var(--pk-ink-2)}
+.bz-pick__deal{display:inline-flex;align-items:center;gap:10px;transition:opacity 220ms ease}
+.bz-pick__deal[data-on="0"]{opacity:0;pointer-events:none}
+.bz-pick__deal[data-on="nudge"]{opacity:.88}
+.bz-pick__deal[data-on="nudge"] .bz-pick__off{color:var(--bz-gold,#c9a96e);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bz-gold,#c9a96e) 48%,transparent);font-weight:500}
+.bz-pick__was[hidden]{display:none}
+.bz-pick__was{white-space:nowrap;font:400 17px/22px var(--bz-font-serif,Baskervville,Georgia,serif);font-variant-numeric:lining-nums;color:var(--pk-mute);text-decoration:line-through}
+.bz-pick__off{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--bz-line-2,rgba(238,231,219,.24));font:600 13px/1 var(--bz-font-sans,Figtree,Arial,sans-serif);color:var(--pk-ink);font-variant-numeric:lining-nums}
+/* CTA unica */
+html .bz-scope .bz-pick .bz-pick__cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--bz-gold,#c9a96e);color:var(--bz-on-gold,#17140f);font:600 15px/1 var(--bz-font-sans,Figtree,Arial,sans-serif);font-size:15px!important;cursor:pointer;transition:transform var(--bz-dur-press,100ms) var(--bz-ease-standard,ease-out),opacity 200ms ease}
+html .bz-scope .bz-pick .bz-pick__cta:active:not(:disabled){transform:scale(.98)}
+html .bz-scope .bz-pick .bz-pick__cta:disabled{opacity:.45;cursor:default}
+html .bz-scope .bz-pick .bz-pick__cta:focus-visible{outline:2px solid var(--bz-gold,#c9a96e);outline-offset:3px}
+.bz-pick__cta svg{width:20px;height:20px;flex:none}
+.bz-pick__cta .bz-pick__ico{position:relative;display:grid;place-items:center;width:20px;height:20px;flex:none}
+.bz-pick__cta .bz-pick__ico svg{grid-area:1/1;transition:opacity 200ms ease,transform 200ms var(--bz-ease-enter,ease-out)}
+.bz-pick__cta .bz-pick__ico .i-ok{opacity:0;transform:scale(.6)}
+.bz-pick__cta.is-done .bz-pick__ico .i-bag{opacity:0;transform:scale(.6)}
+.bz-pick__cta.is-done .bz-pick__ico .i-ok{opacity:1;transform:scale(1)}
+.bz-pick__cta-t{white-space:normal;font-variant-numeric:lining-nums}
+.bz-pick__error{margin:0;color:var(--pk-ink);font-size:14px}
+.bz-pick__error[hidden]{display:none}
+@media (min-width:1024px){
+  .bz-pick{--pk-thumb:96px;gap:20px}
+  .bz-pick__rows{gap:12px}
+  .bz-pick__row{grid-template-columns:24px var(--pk-thumb) minmax(0,1fr) auto;column-gap:20px;min-height:128px;padding:16px 24px 16px 20px;border-radius:20px}
+  .bz-pick__name{font-size:18px;line-height:24px}
+  .bz-pick__role,.bz-pick__sub{font-size:14px}
+  .bz-pick__price{font-size:22px;line-height:26px}
+  .bz-pick__foot{grid-template-columns:minmax(0,1fr) clamp(280px,60%,340px);align-items:center;column-gap:24px}
+  html .bz-scope .bz-pick .bz-pick__cta{min-height:56px}
+}
+/* contenitori stretti (smartphone e colonne compatte): 3 colonne con prezzo sotto al testo */
+@container bz-pick (max-width:440px){
+  .bz-pick__rows{gap:10px}
+  .bz-pick__row{
+    --pk-thumb:64px;
+    grid-template-columns:24px var(--pk-thumb) minmax(0,1fr);
+    grid-template-rows:auto auto;
+    grid-template-areas:
+      "box thumb text"
+      "box thumb price";
+    align-content:center;
+    column-gap:12px;row-gap:4px;
+    min-height:88px;padding:12px 14px;border-radius:16px;
+  }
+  .bz-pick__box,.bz-pick__thumb{align-self:center}
+  .bz-pick__text{align-self:end}
+  .bz-pick__name{font-size:15px;line-height:20px}
+  .bz-pick__role,.bz-pick__sub{font-size:13px;line-height:17px}
+  .bz-pick__price{align-self:start;text-align:start;font-size:17px;line-height:21px}
+  .bz-pick__foot{grid-template-columns:minmax(0,1fr)}
+  html .bz-scope .bz-pick .bz-pick__cta{min-height:52px}
+}
+@container bz-pick (max-width:334px){
+  .bz-pick__row{
+    --pk-thumb:56px;
+    grid-template-columns:22px var(--pk-thumb) minmax(0,1fr);
+    column-gap:10px;min-height:82px;padding:10px 12px;
+  }
+  .bz-pick__box{width:22px;height:22px;border-radius:7px}
+  .bz-pick__box svg{width:14px;height:14px}
+  .bz-pick__name{font-size:14px;line-height:19px}
+  .bz-pick__sub{font-size:12px;line-height:16px}
+  .bz-pick__price{font-size:16px;line-height:20px}
+  html .bz-scope .bz-pick .bz-pick__cta{padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bz-pick *,.bz-pick *::before,.bz-pick *::after{transition:none!important;animation:none!important}
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#141312;color:#eee7db}
+body{font:400 16px/1.55 Figtree,"Figtree Fallback",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mk-main{max-width:1440px;margin:0 auto;padding:56px 20px 64px}
+@media (min-width:768px){.mk-main{padding:88px 28px 88px}}
+.bz-scope button{font:inherit;color:inherit}
+.sr-only,.bz-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* mockup: la carta apre il pannello, il bottone «Apri la carta» non serve */
+.bz-tarocchi .deck__actions{display:none}
+/* carta del pannello aperto: filetto oro sottile */
+.bz-tarocchi .tc.is-picked .tc__face{box-shadow:0 0 0 1.5px #e3cb95,0 14px 30px -12px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.5)}
+/* pannello del rituale, sotto la fila delle carte, a tutta larghezza del mazzo */
+.bz-tarocchi .deck>.rit{grid-column:1/-1;grid-row:2;position:relative;z-index:2;min-width:0;
+  border-top:1px solid rgba(201,169,110,.32);background:rgba(13,12,11,.34)}
+.bz-tarocchi.tar-1col .deck>.rit{grid-row:3}
+.rit[hidden]{display:none}
+.rit__in{padding:22px 16px 24px;opacity:0;transform:translateY(-10px);
+  transition:opacity 240ms var(--bz-ease-enter,cubic-bezier(.2,.7,.2,1)),transform 240ms var(--bz-ease-enter,cubic-bezier(.2,.7,.2,1))}
+.rit.is-in .rit__in{opacity:1;transform:none}
+.rit__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}
+.rit__head h3{margin:0;font:400 26px/1.15 Baskervville,"Baskervville Fallback",Georgia,serif;color:#eee7db;outline:none}
+.rit__head h3 em{font-style:italic;color:#c9a96e}
+.rit__x{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px -6px 0;border:0;border-radius:50%;background:transparent;color:#cdc4b4;cursor:pointer;font-size:22px;transition:transform 160ms ease,opacity 160ms ease}
+.rit__x:hover{color:#eee7db}
+.rit__x:active{transform:scale(.94)}
+.rit__x:focus-visible{outline:2px solid #c9a96e;outline-offset:2px}
+.bz-pick__box i{font-size:16px;color:var(--pk-on);opacity:0;transform:scale(.6);transition:opacity 180ms ease,transform 180ms var(--bz-ease-enter,ease-out)}
+.bz-pick__input:checked+.bz-pick__box i{opacity:1;transform:scale(1)}
+.bz-pick__ico i{grid-area:1/1;font-size:20px;transition:opacity 200ms ease,transform 200ms var(--bz-ease-enter,ease-out)}
+.bz-pick__cta .bz-pick__ico .i-ok{opacity:0;transform:scale(.6)}
+.bz-pick__cta.is-done .bz-pick__ico .i-bag{opacity:0;transform:scale(.6)}
+.bz-pick__cta.is-done .bz-pick__ico .i-ok{opacity:1;transform:scale(1)}
+@media (min-width:768px){.rit__in{padding:28px 32px 32px}.rit__head h3{font-size:30px}}
+@media (min-width:1024px){
+  .rit__in{padding:32px 40px 36px}
+  .rit .bz-pick__rows{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rit .bz-pick__row{grid-template-columns:24px 88px minmax(0,1fr);grid-template-areas:"box thumb text" "box thumb price";row-gap:6px;--pk-thumb:88px}
+  .rit .bz-pick__price{text-align:start;align-self:start}
+  .rit .bz-pick__text{align-self:end}
+  .rit .bz-pick__foot{grid-template-columns:minmax(0,1fr) 340px}
+}
+@media (prefers-reduced-motion:reduce){.rit__in,.rit__x{transition:none!important}.rit__in{transform:none}}
+</style>
+</head>
+<body class="bz-scope">
+<main class="mk-main">
+<section class="bz-tarocchi" data-bz-tarocchi="" aria-label="Le carte di Benessere Zen">
+  <div class="tar-table">
+    <div class="deck deck--senti" data-deck="senti" data-name="Come ti senti">
+      <div class="deck__head" data-bz-motion="head">
+        <h2 id="deck-senti-template--33954586624338__bz_tarocchi-t" class="bz-ds-reveal">Come ti <em>senti</em></h2>
+        <p class="deck__intro">Scegli la carta che somiglia al tuo stato d'animo di oggi</p>
+        <p>Ci sono giornate agitate, altre stanche o confuse. Sfoglia le sei carte e fermati su quella più vicina alla tua.</p>
+        <p>Dietro ogni carta trovi le pietre che, nella tradizione, si tengono vicine in quei momenti, con incensi e candele per un piccolo rituale.</p>
+        <a class="deck__more" href="https://benesserezen.shop/collections/come-ti-senti">
+Vedi tutte le emozioni
+    
+    <svg viewBox="0 0 256 256" class="bz-ico bz-ico--sm" aria-hidden="true" focusable="false" fill="currentColor">
+      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
+    </svg>
+  </a>
+      </div>
+      <div class="deck__body">
+        <div class="deck__stage"><ul class="deck__fan" aria-describedby="deck-senti-template--33954586624338__bz_tarocchi-help" aria-label="Mazzo Come ti senti, 6 carte"></ul>
+        </div>
+        <p class="sr-only" id="deck-senti-template--33954586624338__bz_tarocchi-help">Scegli una carta per vedere i prodotti: tocca per sceglierla, tocca di nuovo o «Apri la carta» per aprirla.</p>
+        <div class="deck__actions">
+          <a class="deck__open" href="https://benesserezen.shop/collections/all" tabindex="-1" aria-hidden="true">Apri la carta</a>
+        </div>
+      </div><div class="rit" id="rit-senti" data-rit="senti" role="region" aria-labelledby="rit-senti-t" hidden><div class="rit__in"></div></div>
+    </div>
+    <div class="deck deck--des" data-deck="desideri" data-name="Cosa desideri">
+      <div class="deck__head" data-bz-motion="head">
+        <h2 id="deck-desideri-template--33954586624338__bz_tarocchi-t" class="bz-ds-reveal">Cosa <em>desideri</em></h2>
+        <p class="deck__intro">Scegli la carta di ciò che vuoi coltivare</p>
+        <p>Amore, protezione, un po' di fortuna, una casa da purificare: dieci carte, una per ogni intenzione. Gira quella che ti chiama.</p>
+        <p>Dentro trovi le pietre che la tradizione lega a quel desiderio, con gli incensi, le candele e gli amuleti per dargli forma ogni giorno.</p>
+        <a class="deck__more" href="https://benesserezen.shop/collections/cosa-desideri">
+Vedi tutte le intenzioni
+    
+    <svg viewBox="0 0 256 256" class="bz-ico bz-ico--sm" aria-hidden="true" focusable="false" fill="currentColor">
+      <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
+    </svg>
+  </a>
+      </div>
+      <div class="deck__body">
+        <div class="deck__stage"><ul class="deck__fan" aria-describedby="deck-desideri-template--33954586624338__bz_tarocchi-help" aria-label="Mazzo Cosa desideri, 10 carte"></ul>
+        </div>
+        <p class="sr-only" id="deck-desideri-template--33954586624338__bz_tarocchi-help">Scegli una carta per vedere i prodotti: tocca per sceglierla, tocca di nuovo o «Apri la carta» per aprirla.</p>
+        <div class="deck__actions">
+          <a class="deck__open" href="https://benesserezen.shop/collections/all" tabindex="-1" aria-hidden="true">Apri la carta</a>
+        </div>
+      </div><div class="rit" id="rit-desideri" data-rit="desideri" role="region" aria-labelledby="rit-desideri-t" hidden><div class="rit__in"></div></div>
+    </div>
+  </div>
+  <noscript>
+    <p class="tar-credit">Le carte richiedono JavaScript.</p>
+  </noscript>
+<script type="application/json" data-deck-data>{
+  "showMotti": false,
+  "backs": {
+    "senti": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-dorso-oro.webp?v=32119173417126054731795448779",
+    "desideri": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-dorso-oro.webp?v=32119173417126054731795448779"
+  },
+  "cards": [{
+        "deck": "senti",
+        "slug": "agitazione",
+        "title": "Agitazione\ne rabbia",
+        "stones": ["Ametista", "Howlite", "Rodonite"],
+        "motto": "Quando tutto corre troppo",
+        "href": "\/collections\/senti-agitazione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-agitazione.webp?v=79124310470909135581795448779"
+      },
+{
+        "deck": "senti",
+        "slug": "tristezza",
+        "title": "Tristezza e\npoco slancio",
+        "stones": ["Citrino", "Ambra", "Calcite arancione"],
+        "motto": "Quando la luce sembra poca",
+        "href": "\/collections\/senti-tristezza",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-tristezza.webp?v=149938338849590382961795448779"
+      },
+{
+        "deck": "senti",
+        "slug": "paura",
+        "title": "Paura",
+        "stones": ["Quarzo fumé", "Ematite", "Malachite"],
+        "motto": "Terra sotto i piedi",
+        "href": "\/collections\/senti-paura",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-paura.webp?v=152828908296301483381795448779"
+      },
+{
+        "deck": "senti",
+        "slug": "confusione",
+        "title": "Confusione",
+        "stones": ["Cristallo di rocca", "Cianite blu", "Calcite blu"],
+        "motto": "Pensieri da mettere in fila",
+        "href": "\/collections\/senti-confusione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-confusione.webp?v=114070874428416221671795448779"
+      },
+{
+        "deck": "senti",
+        "slug": "insicurezza",
+        "title": "Insicurezza",
+        "stones": ["Diaspro giallo", "Calcite miele", "Septaria"],
+        "motto": "Quando dubiti di te",
+        "href": "\/collections\/senti-insicurezza",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-insicurezza.webp?v=108368227340943485351795448779"
+      },
+{
+        "deck": "senti",
+        "slug": "blocco",
+        "title": "Senso\ndi blocco",
+        "stones": ["Ossidiana neve", "Unakite", "Avventurina arancione"],
+        "motto": "Quando tutto sembra fermo",
+        "href": "\/collections\/senti-blocco",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-senso-di-blocco.webp?v=130535673882294765821795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "amore",
+        "title": "Amore",
+        "stones": ["Quarzo rosa", "Kunzite", "Smeraldo"],
+        "motto": "La carta del cuore",
+        "href": "\/collections\/desiderio-amore",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-amore.webp?v=116584875469492362061795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "abbondanza",
+        "title": "Abbondanza",
+        "stones": ["Pirite", "Avventurina verde", "Giada"],
+        "motto": "Un gesto di buon auspicio",
+        "href": "\/collections\/desiderio-abbondanza",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-abbondanza.webp?v=7142379146540656471795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "gioia",
+        "title": "Gioia",
+        "stones": ["Pietra del sole", "Opale giallo", "Calcite gialla"],
+        "motto": "Il colore del sole",
+        "href": "\/collections\/desiderio-gioia",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-gioia.webp?v=41810530512967470041795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "protezione",
+        "title": "Protezione",
+        "stones": ["Tormalina nera", "Ossidiana nera", "Onice nero"],
+        "motto": "Amuleti antichi da portare",
+        "href": "\/collections\/desiderio-protezione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-protezione.webp?v=161073454744088533681795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "serenita",
+        "title": "Serenità",
+        "stones": ["Amazzonite", "Angelite", "Crisocolla"],
+        "motto": "Un angolo di pace",
+        "href": "\/collections\/desiderio-serenita",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-serenita.webp?v=135829022929806694671795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "concentrazione",
+        "title": "Concentrazione",
+        "stones": ["Fluorite", "Sodalite", "Occhio di falco"],
+        "motto": "A mente lucida",
+        "href": "\/collections\/desiderio-concentrazione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-concentrazione.webp?v=22367871444537963461795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "coraggio",
+        "title": "Coraggio",
+        "stones": ["Occhio di tigre", "Corniola", "Diaspro rosso"],
+        "motto": "Il passo che rimandi",
+        "href": "\/collections\/desiderio-coraggio",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-coraggio.webp?v=62167618549449202571795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "comunicazione",
+        "title": "Comunicazione",
+        "stones": ["Lapislazzuli", "Acquamarina", "Calcedonio"],
+        "motto": "Le pietre della parola",
+        "href": "\/collections\/desiderio-comunicazione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-comunicazione.webp?v=70398437328964724981795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "intuizione",
+        "title": "Intuizione",
+        "stones": ["Labradorite", "Pietra di luna", "Ametista"],
+        "motto": "La voce dell'anima",
+        "href": "\/collections\/desiderio-intuizione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-intuizione.webp?v=46611995125160088351795448779"
+      },
+{
+        "deck": "desideri",
+        "slug": "purificazione",
+        "title": "Purificazione",
+        "stones": ["Selenite", "Cristallo di rocca", "Quarzo latteo"],
+        "motto": "Per fare spazio in casa",
+        "href": "\/collections\/desiderio-purificazione",
+        "art": "https:\/\/benesserezen.shop\/cdn\/shop\/t\/32\/assets\/bz-tarot-purificazione.webp?v=39339300149982130581795448779"
+      }
+]
+}</script>
+</section>
+</main>
+<script>/* Benessere Zen · Mazzi delle intenzioni. */
+(() => {
+  'use strict';
+  if (window.BZTarocchi) return;
+
+  const selector = '[data-bz-tarocchi]';
+  const instances = new WeakMap();
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const FINE = matchMedia('(hover:hover) and (pointer:fine)');
+  const rad = degrees => degrees * Math.PI / 180;
+  const plainTitle = title => title.replace(/\u00ad/g, '');
+  const label = title => plainTitle(title).replace(/\s+/g, ' ').trim();
+  const mobileDesOrder = [
+    'intuizione', 'gioia', 'abbondanza', 'concentrazione', 'comunicazione',
+    'coraggio', 'amore', 'protezione', 'purificazione', 'serenita'
+  ];
+  const mobileDesSlots = new Map(mobileDesOrder.map((slug, slot) => [slug, slot]));
+  const mobileTitles = new Map([
+    ['concentrazione', 'Focus'], ['comunicazione', 'Dialogo'], ['purificazione', 'Purezza'],
+    ['agitazione', 'Rabbia'], ['tristezza', 'Tristezza'], ['blocco', 'Blocco']
+  ]);
+  const clamp01 = value => Math.max(0, Math.min(1, value));
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  /* geometria comune ai due mazzi.
+     rot: gradi per posizione nella fila; curve: discesa delle carte esterne (× altezza carta); rowGap: distanza tra le file (× altezza);
+     wide: la fila sotto è più larga; sp: passo tra le carte (× larghezza) che lascia leggere per intero i nomi delle carte coperte a 1440
+     (0,6 sotto i 768px, dove i nomi coperti sono parziali come in M1); fw: il mazzo da 10 occupa l'85% della colonna; cap: carta massima. */
+  /* 19/11 sera (Michael da iPhone): carte più grandi.
+     Sotto i 768px il 5+5 aperto riempie il pannello lasciando sideMobile (18px) per lato; passo 0,5: la striscia scoperta di ogni carta
+     resta larga come prima (0,5 × 94 ≈ 0,6 × 79 = 47px a 390), le carte crescono del 19%. Il 3+3 usa la stessa carta.
+     Da 768 in su il 10 occupa il 92% della colonna (era 85%), tetto 156px (era 140): sempre ≥ 16px dal bordo del pannello.
+     edge: distanza minima della carta estratta (ingrandita) dal bordo dello stage. */
+  /* 19/11 notte (Michael: «allargare un po' tutte… trovare l'equilibrio»).
+     Mobile: file da 3 a passo 0,8 (nomi interi, la carta non cambia); file da 5 da 0,5 a 0,55 (carta −6%).
+     Per avere ≥85% di nome anche su Concentrazione/Comunicazione nel 5+5 servirebbe passo 0,73 → carta 72,5px a 390: nome 8,1px e le pietre (10px)
+     non ci stanno più (il disco scende al 12% della carta). Misure in shots/finale-pannelli/controlli.md.
+     Desktop: file da 3 a passo 0,95; quando la carta è al tetto anche il passo del 5+5 cresce fino a spMax. */
+  /* 19/11 22:45 (riferimento di Michael, ricerca/iphone-michael-2158/rif-arco-michael.png): su mobile ogni fila è un arco a mano di carte.
+     Carta centrale dritta e più alta, laterali ±6° e ±12° (rotMobile 6 per posizione) con caduta 0,07 × altezza × posizione² (0,07 e 0,28);
+     carte quasi affiancate (passo 0,78 della carta nel 5+5, 0,85 nel 3+3; nomi coperti ≥ 85%), fila sotto uguale (wideMobile 1), file distanziate 1,1 × altezza. Il 3+3 segue la stessa logica.
+     Desktop invariato. */
+  const P={rot:6,curve:.07,sp:.79,spMax:.95,sp3:.95,fw:.92,cap:156,rowGap:1.02,wide:1,spMobile:.78,sp3Mobile:.85,edge:16,edgeMobile:8,rotMobile:6,curveMobile:.07,wideMobile:1,stagMobile:0,
+    /* 19/11 23:10: mobile misurato carta per carta su ricerca/iphone-michael-2302/riferimento.png (Gioia 146×242 px immagine, pannello 732 px):
+       carta 3:5; per posizione dal centro [x in larghezze carta, caduta in altezze carta, rotazione]; file a 1,124 altezze; margine minimo 2px */
+    ratMobile:5/3, arcMobile:[[0,0,0],[.893,.087,12.35],[1.770,.277,19.1]], rowGapRef:1.124, sideRef:.4, cwMinRef:72, cwShrink:.965, cwBoostFrom: 414, cwBoost: 1.05, cwBoostCap: 78, sideWideMobile: 12};
+  const MOB=()=>innerWidth<768;
+  const S1=()=>!MOB() && innerWidth<1280;
+  const RAT=()=>MOB()?P.ratMobile:1.5; // 19/11 22:46 (Michael): carta corta e piena (2:3) ovunque, come rif-arco-michael.png; le pietre stanno sul retro
+  const rotNow=()=>MOB()?P.rotMobile:P.rot, curveNow=()=>MOB()?P.curveMobile:P.curve, wideNow=()=>MOB()?P.wideMobile:P.wide, stagNow=()=>MOB()?P.stagMobile:0;
+  /* 20/11 00:12 (Michael): mantieni il margine laterale del ventaglio mobile. */
+  const sideMob=W=>Math.max(7,Math.min(11,7+(W-318)/70*4));
+  function fit10(W,spk){
+    const sp=spk||P.sp, avail=P.fw*W;
+    for(let cw=P.cap;cw>=50;cw-=.5){ const ch=cw*RAT(); let a=0;
+      for(let i=0;i<10;i++){ const row=i<5?0:1,rel=i%5-2,x=rel*sp*cw*(row?P.wide:1),r=rad(rel*P.rot);
+        a=Math.max(a,Math.abs(x)+cw/2*Math.cos(r)+ch/2*Math.abs(Math.sin(r))); }
+      if(2*a<=avail) return cw; }
+    return 50; }
+  function fitMobile(width) {
+    const [offset, , rotation] = P.arcMobile[2];
+    const angle = rad(rotation);
+    const extent = offset + .5 * Math.cos(angle) + RAT() / 2 * Math.sin(angle);
+    const referenceWidth = Math.max(P.cwMinRef, (width - 2 * P.sideRef) / (2 * extent));
+    const targetWidth = (width - 2 * sideMob(width)) / (2 * extent);
+    let cw = Math.max(targetWidth, referenceWidth * P.cwShrink);
+    const vw = document.documentElement.clientWidth;
+    if (vw >= P.cwBoostFrom && vw < 768) {
+      cw = Math.max(cw, Math.min(cw * P.cwBoost, P.cwBoostCap));
+    }
+    return Math.floor(cw * 10) / 10;
+  }
+  function init(section) {
+    if (instances.has(section)) return;
+
+    const { cards, backs } = JSON.parse(section.querySelector('[data-deck-data]').textContent);
+    const controller = new AbortController();
+    const { signal } = controller;
+    const decks = [];
+    const timers = new Set();
+    const listen = (target, type, fn) => target.addEventListener(type, fn, { signal });
+    const later = (fn, delay) => {
+      const id = setTimeout(() => {
+        timers.delete(id);
+        fn();
+      }, delay);
+      timers.add(id);
+    };
+    const headUp = deck => {
+      const h = deck.root.querySelector('.deck__head h2');
+      if (!h) return false;
+      const r = h.getBoundingClientRect();
+      return r.top < innerHeight * .3 && entry_stage_visible(deck);
+    };
+    const entry_stage_visible = deck => {
+      const r = deck.stage.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const deck = decks.find(item => item.stage === entry.target);
+        deck.root.classList.toggle('is-live', entry.isIntersecting);
+        if (entry.intersectionRatio >= .32) deck.setOpen(true);
+        else if (entry.intersectionRatio < .08 && !headUp(deck) &&
+          !(deck.root.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))) {
+          deck.setOpen(false);
+        }
+      }
+    }, { threshold: [0, .08, .32, .55, .8, 1], rootMargin: '0px 0px -8% 0px' });
+    // Il ventaglio si apre quando il titolo entra in alto e lo stage è già visibile.
+    const headObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const deck = decks.find(item => item.root.contains(entry.target));
+        if (!deck) continue;
+        const above = entry.boundingClientRect.top < (entry.rootBounds ? entry.rootBounds.top : 0);
+        if ((entry.isIntersecting || above) && entry_stage_visible(deck)) deck.setOpen(true);
+      }
+    }, { threshold: 0, rootMargin: '0px 0px -60% 0px' });
+
+    function columns() {
+      section.classList.toggle('tar-1col', MOB());
+    }
+
+    function face(card, deck) {
+      const art = card.art
+        ? `<img class="tc__art-image--${escape(card.slug)}" src="${escape(card.art)}" alt="" decoding="async">`
+        : '';
+      const motto = card.motto
+        ? `<span class="tc__brule tc__brule--plain"></span><span class="tc__bmotto">${escape(card.motto)}</span>`
+        : '';
+      return `<span class="tc__glow" aria-hidden="true"></span><span class="tc__flip" aria-hidden="true">
+<span class="tc__face tc__front"><span class="tc__num"><i class="tc__bz"></i></span><span class="tc__art"><span class="tc__sym tc__sym--art">${art}</span></span>
+<span class="tc__cart"><span class="tc__title">${escape(card.title)}</span></span></span>
+<span class="tc__face tc__back"><span class="tc__seal"><img src="${escape(backs[deck])}" width="320" height="279" alt="" decoding="async"></span>
+<span class="tc__bgroup"><span class="tc__bname">${escape(plainTitle(card.title))}</span><span class="tc__brule"></span>
+<span class="tc__stones">${card.stones.filter(Boolean).map(stone => `<span>${escape(stone)}</span>`).join('')}</span>${motto}</span>
+<span class="tc__brand">Benessere Zen</span></span></span>`;
+    }
+
+    /* Il fitting del retro conserva la tipografia del nome e del motto a carta girata. */
+    function natW(el,ws){ const m=el.cloneNode(true); m.style.cssText+=';position:absolute;visibility:hidden;left:0;top:0;width:max-content;max-width:none;min-height:0;margin:0;padding:0;white-space:'+(ws||'pre')+';display:block';
+      el.parentElement.appendChild(m); const w=m.offsetWidth; m.remove(); return w; }
+    function fitBackLine(t,avail,minPx){
+      t.style.fontSize=t.style.letterSpacing=t.style.whiteSpace=''; const f0=parseFloat(getComputedStyle(t).fontSize);
+      if (f0 < minPx) t.style.fontSize = minPx + 'px';
+      const base = Math.max(f0, minPx);
+      const w = natW(t);
+      if (w <= avail) return base;
+      let f=base*avail/w;
+      if(f<minPx&&/ /.test(t.textContent.replace(/\n/g,' '))){ // a capo bilanciato: decide la parola più lunga
+        t.style.whiteSpace='pre-line'; const words=t.textContent.split(/\s+/); let ww=0;
+        for(const x of words){ const s=document.createElement('span'); s.textContent=x; s.style.font=getComputedStyle(t).font; t.parentElement.appendChild(s); s.style.cssText+=';position:absolute;visibility:hidden;white-space:pre'; ww=Math.max(ww,s.offsetWidth); s.remove(); }
+        f=Math.min(base,base*avail/ww); }
+      if(f<minPx){ const n=Math.max(1,t.textContent.trim().length-1), wMin=w*minPx/base; const ls=Math.max(-.04,(avail-wMin)/(n*minPx));
+        f=minPx; let l2=ls; t.style.fontSize=f+'px'; t.style.letterSpacing=l2.toFixed(3)+'em'; let w2=natW(t);
+        while(w2>avail&&l2>-.04){ l2=Math.max(-.04,l2-.005); t.style.letterSpacing=l2.toFixed(3)+'em'; w2=natW(t); }
+         }
+      t.style.fontSize=(Math.floor(f*100)/100)+'px'; return f; }
+    function fitBacks(root){
+      root.querySelectorAll('.tc').forEach(li=>{
+        const cw=li.offsetWidth; if(!cw) return;
+        const b=li.querySelector('.tc__back'), g=b.querySelector('.tc__bgroup'), nm=b.querySelector('.tc__bname'), mo=b.querySelector('.tc__bmotto');
+        b.style.removeProperty('--mk'); b.style.removeProperty('--g');
+        fitBackLine(nm,g.clientWidth-1,1);
+        const cs=getComputedStyle(b), u=parseFloat(cs.getPropertyValue('--u'))||.036*cw;
+        const need=()=>{ const k=[...g.children]; const gap=parseFloat(getComputedStyle(g).rowGap)||0; return k.reduce((a,e)=>a+e.offsetHeight,0)+gap*(k.length+1); };
+        // spazio per il gruppo: alto della carta − padding − sigillo − firma (il gruppo ha anche un passo libero sopra e sotto)
+        const room=()=>b.clientHeight-2*parseFloat(cs.paddingTop)-b.querySelector('.tc__seal').offsetHeight-b.querySelector('.tc__brand').offsetHeight;
+        let mk=1; while(mo&&need()>room()&&mk>.76){ mk-=.04; b.style.setProperty('--mk',mk.toFixed(2)); }
+        let gk=parseFloat(getComputedStyle(g).rowGap)/u; while(need()>room()&&gk>.28){ gk-=.05; b.style.setProperty('--g',`calc(var(--u) * ${gk.toFixed(2)})`); }
+        if (need() > room()) {
+          const cur = parseFloat(getComputedStyle(nm).fontSize);
+          if (cur > 8) nm.style.fontSize = (cur * .92).toFixed(2) + 'px';
+        }
+      }); }
+    function Deck(root){
+      const key=root.dataset.deck, deckCards=cards.filter(card => card.deck === key);
+      const n=deckCards.length,name=root.dataset.name;
+      const stage=root.querySelector('.deck__stage'),fan=root.querySelector('.deck__fan'),openBtn=root.querySelector('.deck__open');
+      fan.setAttribute('aria-label',`Mazzo ${name}, ${n} carte`);
+      stage.hidden = !n;
+      if (!n) return null;
+      fan.innerHTML=deckCards.map((card,i)=>`<li class="tc tc--${escape(card.slug)}" data-i="${i}"><a class="tc__hit" href="${escape(card.href)}" aria-label="${escape(label(card.title || ''))}, carta ${i+1} di ${n}" data-i="${i}">${face(card,key)}</a></li>`).join('');
+      const els=[...fan.children],links=els.map(e=>e.firstElementChild);
+      const titles = els.map(el => el.querySelector('.tc__title'));
+      const originalTitles = titles.map(title => title.textContent);
+      const mobileSlots = [];
+      if (key === 'desideri') {
+        const rank = card => mobileDesSlots.get(card.slug) ?? mobileDesSlots.size;
+        deckCards.map((_, i) => i)
+          .sort((a, b) => rank(deckCards[a]) - rank(deckCards[b]))
+          .forEach((i, slot) => { mobileSlots[i] = slot; });
+      }
+      const rowsArr=n%2===0?[n/2,n/2]:[Math.floor(n/2),Math.ceil(n/2)];
+      let st={open:false,active:-1,sel:-1},G={},lastPtr='mouse',downIdx=-1;
+
+      /* posa di una carta (serve sia al disegno sia al calcolo dell'ingombro) */
+      function rowOf(i) {
+        let col = MOB() ? (mobileSlots[i] ?? i) : i;
+        let row = 0;
+        while (col >= rowsArr[row]) col -= rowsArr[row++];
+        return [row, col];
+      }
+      function stackOrder(i, upperRowFirst) {
+        const [row, col] = rowOf(i);
+        const rel = col - (rowsArr[row] - 1) / 2;
+        // On desktop the upper row covers the top of the lower cards, leaving both rows' titles exposed.
+        return 11 + (upperRowFirst ? 1 - row : row) * 12 - Math.round(Math.abs(rel) * 2);
+      }
+      function pose(i,o,g){
+        const open=o.open, act=open?o.act:-1, [row,col]=rowOf(i), cnt=rowsArr[row], rel=col-(cnt-1)/2;
+        // riposo: pila ordinata a fronte in su al centro, a metà tra le due file (ogni carta 0,6px sopra la precedente)
+        if(!open) return {rel,isA:false,x:0,y:g.rowGap/2-i*.6,rot:0,sc:1};
+        const k=open?1:g.ck, wf=row===rowsArr.length-1?g.wide:1, st=rowsArr.length>1?(row===0?1:-1)*g.stag/2:0;
+        let x=(rel*wf*Math.min(1,4/Math.max(1,cnt-1))+st)*(cnt<=3?g.sp3:g.sp)*k, a=rel*g.rot*(open?1:.45), y=row*g.rowGap+g.curve*rel*rel*(open?1:.45)+(open?0:g.ch*.03);
+        if(g.arc){ const edge = (cnt-1)/2;
+          const index = cnt > 5 ? Math.abs(rel)*2/edge : Math.abs(rel);
+          const t=g.arc[Math.round(index)], sg=Math.sign(rel);
+          const offset = index % 1 === 0 ? t : g.arc[Math.floor(index)].map((value,j) => value+(g.arc[Math.ceil(index)][j]-value)*(index%1));
+          x=sg*offset[0]*g.cw; a=sg*offset[2]; y=row*g.rowGap+offset[1]*g.ch; }
+        const isA=i===act;
+        if (act >= 0 && !isA && rowOf(act)[0] === row && g.pushX) {
+          const angle = rad(a);
+          const edge = .97 * (g.cw / 2 * Math.cos(angle) + g.ch / 2 * Math.abs(Math.sin(angle)));
+          const limit = Math.max(0, g.hw - edge);
+          x = Math.max(-limit, Math.min(limit, x + Math.sign(i - act) * g.pushX));
+        }
+        let rot=a, sc=act>=0?(isA?g.scale:.97):1;
+        if(isA){ const grow=(sc-1)*g.ch/2;
+          // Center the selected desktop card vertically within the shorter panel.
+          if(g.s1) y=g.rowGap/2;
+          else y+=row===0?grow-g.lift:-grow-g.lift;
+          rot=a*.12;
+          const r=rad(rot), ex=sc*(g.cw/2*Math.cos(r)+g.ch/2*Math.abs(Math.sin(r))); x=Math.max(-(g.hw-ex),Math.min(g.hw-ex,x)); }
+        return {rel,isA,x,y,rot,sc};
+      }
+      const states=()=>{ const S=[{open:false,act:-1},{open:true,act:-1}]; for(let j=0;j<n;j++) S.push({open:true,act:j}); return S; };
+      /* ingombro su tutti gli stati raggiungibili. Coordinate: x dal centro dello stage, y dal top delle carte */
+      function extent(g){ let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+        for(const o of states()) for(let i=0;i<n;i++){ const p=pose(i,o,g), r=rad(p.rot), c=Math.abs(Math.cos(r)), sn=Math.abs(Math.sin(r));
+          const ex=p.sc*(g.cw/2*c+g.ch/2*sn), ey=p.sc*(g.cw/2*sn+g.ch/2*c), cy=p.y+g.ch/2;
+          minX=Math.min(minX,p.x-ex); maxX=Math.max(maxX,p.x+ex); minY=Math.min(minY,cy-ey); maxY=Math.max(maxY,cy+ey); }
+        return {minX,maxX,minY,maxY,w:Math.max(-minX,maxX)}; }
+      function desktopGeometry(g, reservePush = true) {
+        const bodyStyle = getComputedStyle(stage.parentElement);
+        const actions = openBtn.parentElement;
+        const actionsHeight = actions.offsetHeight ? actions.offsetHeight + parseFloat(getComputedStyle(actions).marginTop) : 0;
+        const maxHeight = parseFloat(getComputedStyle(root).getPropertyValue('--deck-max-height'));
+        const verticalSpace = maxHeight - 2 * root.clientTop - parseFloat(bodyStyle.paddingTop) -
+          parseFloat(bodyStyle.paddingBottom) - actionsHeight;
+        const maxRel = (Math.ceil(n / 2) - 1) / 2;
+        const angle = rad(maxRel * g.rot);
+        const cardEdge = g.cw / 2 * Math.cos(angle) + g.ch / 2 * Math.sin(angle);
+        const maxOffset = g.hw - cardEdge - (reservePush ? g.pushX : 0);
+        g.sp = g.sp3 = Math.min(g.cw * .98, maxOffset / Math.max(1, Math.min(2, maxRel)));
+        g.rowGap = n > 1 ? Math.max(0, Math.floor(verticalSpace - g.ch - 4)) : 0;
+        while (g.rowGap > 0) {
+          const bounds = extent(g);
+          const excess = Math.ceil(bounds.maxY - bounds.minY + 4 - verticalSpace);
+          if (excess <= 0) break;
+          g.rowGap = Math.max(0, g.rowGap - excess);
+        }
+      }
+
+      function s1Geometry(width) {
+        const maxRel = (Math.ceil(n / 2) - 1) / 2;
+        const spacedRows = key === 'senti' && n === 6;
+        const widthMaxRel = maxRel;
+        const angle = rad(2 * widthMaxRel);
+        let cw = spacedRows ? 154 : Math.min(154, Math.floor((width - 8) / (1 + 1.925 * widthMaxRel)));
+        const availableStep = () => {
+          if (spacedRows) return cw + 12;
+          const extra = cw * .75 * Math.sin(angle) + 2;
+          return (width - cw - 2 * extra) / Math.max(1, 2 * widthMaxRel);
+        };
+        let step = availableStep();
+        while (step < 120 && cw > 128) {
+          cw -= 2;
+          step = availableStep();
+        }
+        const ch = cw * 1.5;
+        const sp = spacedRows ? step : Math.min(step, cw * .88);
+        const curve = 6;
+        const rowGap = spacedRows
+          ? Math.ceil(ch * Math.cos(angle) + cw * Math.sin(angle) + curve * maxRel ** 2)
+          : Math.round(ch * .94);
+        const top = 8;
+        const height = top + rowGap + ch + curve * maxRel ** 2 + 10;
+        return { cw, ch, sp, sp3: sp, rot: 2, rowGap, curve, top, height };
+      }
+
+      // Misura il fronte con il font corrente, usando gli stessi punti di a capo del cartiglio.
+      function titleMetrics(title) {
+        const lineHeight = parseFloat(getComputedStyle(title).lineHeight);
+        const probe = title.cloneNode(true);
+        Object.assign(probe.style, {
+          position: 'absolute', visibility: 'hidden', height: 'auto', maxWidth: 'none',
+          margin: '0', textAlign: 'start', transform: 'none'
+        });
+        title.parentElement.appendChild(probe);
+        let low = 1, high = natW(probe, 'pre') + 2;
+        while (high - low > 1) {
+          const width = Math.floor((low + high) / 2);
+          probe.style.width = width + 'px';
+          if (probe.scrollWidth > width || probe.offsetHeight > Math.ceil(2 * lineHeight)) {
+            low = width;
+          } else {
+            high = width;
+          }
+        }
+        probe.remove();
+        return { width: high + 1, height: 2 * lineHeight };
+      }
+
+      function mobileGeometry(g, width, viewportWidth) {
+        const maxRel = (Math.ceil(n / 2) - 1) / 2;
+        const angleT = key === 'desideri' ? clamp01((390 - viewportWidth) / 15) : 0;
+        const reductions = [0, 1.5, 2.5];
+        const angles = P.arcMobile.map(([, , angle], index) => angle * .75 - reductions[index] * angleT);
+        const r = rad(angles[maxRel >= 2 ? 2 : 1]);
+        const edge = g.cw / 2 * Math.cos(r) + g.ch / 2 * Math.sin(r);
+        const side = viewportWidth >= P.cwBoostFrom
+          ? Math.max(sideMob(width), P.sideWideMobile)
+          : sideMob(width);
+        const maxOffset = width / 2 - side - edge;
+        const step = Math.min(g.cw * .98, Math.max(0, maxOffset / Math.max(1, Math.min(2, maxRel))));
+        g.arc = P.arcMobile.map(([, drop], index) => [
+          step * index / g.cw, drop, angles[index]
+        ]);
+      }
+
+      function finishGeometry(g, width) {
+        fitBacks(root);
+        const bounds = extent(g);
+        const top = -bounds.minY + 2;
+        const height = Math.ceil(bounds.maxY - bounds.minY + 4);
+        G = { W: width, top, H: height, H0: height, ...g, ext: bounds };
+        stage.style.setProperty('--top', top + 'px');
+        stage.style.height = height + 'px';
+      }
+
+      function geom(){
+        const W = stage.clientWidth;
+        const desktop = !MOB();
+        const s1 = S1() ? s1Geometry(W) : null;
+        let spk = P.sp;
+        const cw = s1 ? s1.cw : desktop
+          ? (function(){ let cw=fit10(W,spk); if(cw>=P.cap) while(spk+.01<=P.spMax&&fit10(W,spk+.01)>=P.cap) spk+=.01; return cw; })()
+          : fitMobile(W);
+        const ch = cw * RAT();
+        const fine = FINE.matches;
+        const openDesktop = desktop && !s1;
+        const g = {
+          cw, ch, sp: openDesktop ? cw * spk : cw * P.spMobile, sp3: openDesktop ? cw * Math.max(P.sp3,spk) : cw * P.sp3Mobile, desktop, rot:openDesktop ? rotNow() : (desktop ? 3 : rotNow()), wide:wideNow(), stag:stagNow(),
+          rowGap:ch * (MOB() ? P.rowGapRef : P.rowGap), arc:MOB() ? P.arcMobile : null,
+          curve:ch * (openDesktop ? curveNow() : (desktop ? .01 : curveNow())), ck:.34,
+          pushX:MOB() ? 0 : cw * .05, lift:ch * (fine ? .05 : .07),
+          scale:desktop || fine ? 1.1 : (MOB() ? 1.3 : 1.15), hw:W / 2 - (MOB() ? P.edgeMobile : P.edge)
+        };
+        root.style.setProperty('--cw', cw + 'px');
+        root.style.setProperty('--sa', g.scale);
+        titles.forEach((title, i) => {
+          const original = originalTitles[i];
+          const text = desktop ? (s1 ? label(original) : original)
+            : (mobileTitles.get(deckCards[i].slug) ?? label(original));
+          if (title.textContent !== text) title.textContent = text;
+          if (key === 'senti') title.style.removeProperty('font-size');
+        });
+
+        if (!desktop) {
+          const viewportWidth = document.documentElement.clientWidth;
+          if (key === 'desideri') {
+            const fontT = clamp01((430 - viewportWidth) / 55);
+            root.style.setProperty('--bz-mobile-title-size', (11 - .5 * fontT).toFixed(2) + 'px');
+          }
+          mobileGeometry(g, W, viewportWidth);
+          finishGeometry(g, W);
+          return;
+        }
+        root.style.removeProperty('--bz-mobile-title-size');
+
+        if (s1) {
+          if (key === 'senti') titles.forEach(title => { title.style.fontSize = '12.5px'; });
+          fitBacks(root);
+          const { top, height } = s1;
+          G = { ...g, ...s1, s1: true, W, H: height, H0: height };
+          stage.style.setProperty('--top', top + 'px');
+          stage.style.height = height + 'px';
+          return;
+        }
+
+        const metrics = titles.map(titleMetrics);
+        const clipX=(pts,y0,y1)=>{ const cut=(P,f,k)=>{ const o=[]; for(let q=0;q<P.length;q++){ const A=P[q],B=P[(q+1)%P.length],ia=f(A),ib=f(B);
+            if(ia) o.push(A); if(ia!==ib){ const t=(k-A[1])/(B[1]-A[1]); o.push([A[0]+t*(B[0]-A[0]),k]); } } return o; };
+          let P=cut(pts,v=>v[1]>=y0,y0); if(P.length) P=cut(P,v=>v[1]<=y1,y1); return P.length?[Math.min(...P.map(v=>v[0])),Math.max(...P.map(v=>v[0]))]:null; };
+        function visibleBands() {
+          const poses = els.map((_, i) => pose(i, { open: true, act: -1 }, g));
+          const order = els.map((_, i) => stackOrder(i, false));
+          return titles.map((title, i) => {
+            const front = title.parentElement.parentElement;
+            const inset = .036 * cw;
+            const center = title.parentElement.offsetTop + title.offsetTop + front.clientTop +
+              metrics[i].height / 2 - ch / 2;
+            const half = metrics[i].height / 2 + 1;
+            let segments = [[inset, cw - inset]];
+            for (let j = 0; j < n; j++) {
+              if (order[j] < order[i] || (order[j] === order[i] && j <= i)) continue;
+              const a = rad(poses[i].rot), b = rad(poses[j].rot);
+              const dx = poses[j].x - poses[i].x, dy = poses[j].y - poses[i].y;
+              const corners = [[-cw/2,-ch/2],[cw/2,-ch/2],[cw/2,ch/2],[-cw/2,ch/2]].map(([u, v]) => {
+                const x = dx + u * Math.cos(b) - v * Math.sin(b);
+                const y = dy + u * Math.sin(b) + v * Math.cos(b);
+                return [x * Math.cos(a) + y * Math.sin(a) + cw / 2, -x * Math.sin(a) + y * Math.cos(a)];
+              });
+              const covered = clipX(corners, center - half, center + half);
+              if (!covered) continue;
+              const [left, right] = covered;
+              segments = segments.flatMap(([start, end]) => [
+                [start, Math.min(end, left - 1)], [Math.max(start, right + 1), end]
+              ].filter(([from, to]) => to > from));
+            }
+            segments.sort(([a, b], [c, d]) => (d - c) - (b - a));
+            return segments[0] || [cw / 2, cw / 2];
+          });
+        }
+
+        const bands = visibleBands();
+
+        els.forEach((el, i) => {
+          const [left, right] = bands[i];
+          const width = Math.floor(right - left);
+          el.style.setProperty('--title-min-width', metrics[i].width + 'px');
+          el.style.setProperty('--title-width', Math.max(metrics[i].width, width) + 'px');
+          el.style.setProperty('--tx', ((left + right - cw) / 2).toFixed(2) + 'px');
+        });
+        finishGeometry(g, W);
+      }
+      function render(instant){
+        const open=st.open||RM.matches;
+        root.classList.toggle('is-open',open);
+        const act=st.active>=0?st.active:st.sel, o={open,act};
+        els.forEach((el,i)=>{ const p=pose(i,o,G);
+          el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${p.rot.toFixed(2)}deg) scale(${p.sc})`;
+          const was=el.classList.contains('is-active');
+          const zb=stackOrder(i,S1()&&open);
+          el.style.zIndex=p.isA?50:(was?49:zb); el.classList.toggle('is-active',p.isA);
+          // apertura e chiusura a cascata dal centro della fila; scelta: la carta esce e poi gira (flip con 140ms di ritardo);
+          // lasciata: prima si rigira, poi rientra (spostamento con 260ms di ritardo)
+          let d=instant||RM.matches?0:Math.round(Math.abs(p.rel)*45+rowOf(i)[0]*60), fd=0;
+          if(!RM.matches){ if(p.isA&&!was){ d=0; fd=140; } else if(was&&!p.isA){ d=260; fd=0; } }
+          el.style.setProperty('--d',d+'ms'); el.style.setProperty('--fd',fd+'ms');
+          if(!p.isA&&was) later(()=>{ if(!el.classList.contains('is-active')) el.style.zIndex=stackOrder(i,S1()&&(st.open||RM.matches)); },900);
+          if(i===st.sel) links[i].setAttribute('aria-current','true'); else links[i].removeAttribute('aria-current'); links[i].setAttribute('aria-controls','rit-'+key); links[i].setAttribute('aria-expanded',String(i===openIdx)); links[i].setAttribute('role','button'); el.classList.toggle('is-picked',i===openIdx); });
+        root.classList.toggle('has-sel',st.sel>=0&&open);
+        openBtn.tabIndex = st.sel>=0&&open ? 0 : -1;
+        openBtn.setAttribute('aria-hidden', String(!(st.sel>=0&&open)));
+        if(st.sel>=0){ openBtn.href=deckCards[st.sel].href; openBtn.setAttribute('aria-label',`Apri la carta ${label(deckCards[st.sel].title || '')}`); }
+      }
+      function setOpen(v){ if(!v&&openIdx>=0) return; if(st.open===v) return; st.open=v; if(!v){st.active=-1;st.sel=-1;} render(); }
+      function setActive(i){ if(st.active===i) return; st.active=i; render(true); }
+      function select(i){ st.sel=i; render(true); // una sola carta scelta nella sezione
+        decks.forEach(deck => {
+          if (deck.root !== root && deck.st.sel >= 0) {
+            deck.st.sel = -1;
+            deck.render(true);
+          }
+        });
+      }
+      let openIdx=-1;
+      function pick(i){ decks.forEach(d=>{ if(d.root!==root&&d.root._bzClose) d.root._bzClose(true); }); if(!st.open){st.open=true;} openIdx=i; select(i); root.dispatchEvent(new CustomEvent('bz:rit',{bubbles:true,detail:{deck:key,slug:deckCards[i].slug,title:label(deckCards[i].title||''),i,link:links[i]}})); }
+      function unpick(silent){ const was=openIdx; openIdx=-1; st.sel=-1; render(true); if(!silent) root.dispatchEvent(new CustomEvent('bz:rit',{bubbles:true,detail:{deck:key,slug:null,i:was,link:links[was]}})); else root.dispatchEvent(new CustomEvent('bz:rit',{bubbles:true,detail:{deck:key,slug:null,i:was,silent:true}})); }
+      root._bzClose=unpick;
+      function go(i) { if(openIdx===i) unpick(); else pick(i); }
+      /* desktop: la carta (posa aperta) sotto il puntatore; priorità alla carta attiva per evitare zone morte tra le file */
+      function pickFromPointer(e){
+        const r=stage.getBoundingClientRect(), px=e.clientX-r.left-r.width/2, py=e.clientY-r.top;
+        const hitPose = (p, pad = 0) => {
+          const t=-rad(p.rot), dx=px-p.x, dy=py-(G.top+p.y+G.ch/2);
+          const u=dx*Math.cos(t)-dy*Math.sin(t), v=dx*Math.sin(t)+dy*Math.cos(t);
+          return Math.abs(u)<=G.cw*p.sc/2+pad && Math.abs(v)<=G.ch*p.sc/2+pad;
+        };
+        if (st.active >= 0 && hitPose(pose(st.active, { open: true, act: st.active }, G), 4)) return st.active;
+        const zOf=i=>stackOrder(i,G.desktop);
+        for(const i of [...Array(n).keys()].sort((a,b)=>zOf(b)-zOf(a))){
+          if (hitPose(pose(i,{open:true,act:-1},G))) return i;
+        }
+        return -1;
+      }
+      listen(stage, 'pointermove',e=>{ if(e.pointerType!=='mouse'&&e.pointerType!=='pen') return; lastPtr='mouse';
+        if(!st.open) setOpen(true); setActive(pickFromPointer(e)); stage.style.cursor=st.active>=0?'pointer':''; });
+      listen(stage, 'pointerleave',e=>{ if(e.pointerType==='mouse'||e.pointerType==='pen') setActive(-1); });
+      listen(stage, 'pointerenter',e=>{ if(e.pointerType==='mouse') setOpen(true); });
+      listen(stage, 'pointerdown',e=>{ if(e.pointerType==='mouse') return; lastPtr='touch';
+        // il touch di Chrome «aggiusta» il bersaglio verso la carta vicina: prendo quella che sta davvero sotto il dito
+        const h=document.elementFromPoint(e.clientX,e.clientY), tc=h&&h.closest('.tc'); downIdx=tc&&fan.contains(tc)?+tc.dataset.i:-1; });
+      listen(stage, 'click',e=>{
+        const a=e.target.closest('.tc__hit');
+        if(lastPtr==='mouse'&&e.detail>0){ e.preventDefault(); if(st.active>=0) go(st.active); return; }
+        if(!a&&!(lastPtr==='touch'&&downIdx>=0&&e.detail>0)) return;
+        e.preventDefault();
+        const i=(lastPtr==='touch'&&downIdx>=0&&e.detail>0)?downIdx:+a.dataset.i;
+        if(e.detail===0){ go(i); return; } // tastiera: Invio
+        if(!st.open) setOpen(true);
+        go(i);
+      });
+      links.forEach((l,i)=>{
+        listen(l, 'focus',()=>{ if(!l.matches(':focus-visible')) return; if(!st.open) st.open=true;
+          if(FINE.matches||lastPtr==='mouse'){ st.active=i; render(true); } else select(i); });
+        listen(l, 'blur',()=>{ later(()=>{ if(!root.contains(document.activeElement)){ st.active=-1; render(true); } },0); });
+        listen(l, 'keydown',e=>{
+          if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); links[Math.max(0,Math.min(n-1,i+(e.key==='ArrowRight'?1:-1)))].focus(); }
+          else if(e.key===' '||e.key==='Spacebar'){ e.preventDefault(); go(i); }
+          else if(e.key==='Escape'){ e.preventDefault(); if(openIdx>=0){ unpick(); return; } st.active=-1; st.sel=-1; st.open=false; render(); } });
+      });
+      listen(openBtn, 'click',e=>{ e.preventDefault(); if(st.sel>=0) go(st.sel); });
+      geom();
+      render(true);
+      observer.observe(stage);
+      const head = root.querySelector('.deck__head h2');
+      if (head) headObserver.observe(head);
+      return { root, stage, st, setOpen, render, geom, get G() { return G; } };
+    }
+
+    function equalize() {
+      if (decks.length < 2 || S1() || section.classList.contains('tar-1col')) return;
+      const height = Math.max(...decks.map(deck => deck.G.H0));
+      for (const deck of decks) {
+        const g = deck.G;
+        g.top += (height - g.H) / 2;
+        g.H = height;
+        deck.stage.style.height = height + 'px';
+        deck.stage.style.setProperty('--top', g.top + 'px');
+      }
+    }
+
+    function relayout() {
+      columns();
+      for (const deck of decks) {
+        deck.geom();
+        deck.render(true);
+      }
+      equalize();
+    }
+
+    let resizeTimer;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(relayout, 80);
+    };
+
+    columns();
+    for (const root of section.querySelectorAll('.deck[data-deck]')) {
+      const deck = Deck(root);
+      if (deck) decks.push(deck);
+    }
+    equalize();
+    listen(window, 'resize', onResize);
+    listen(window, 'orientationchange', onResize);
+    listen(RM, 'change', relayout);
+    listen(FINE, 'change', relayout);
+    if (document.fonts) {
+      document.fonts.ready.then(() => { if (!signal.aborted) relayout(); });
+      listen(document.fonts, 'loadingdone', relayout);
+    }
+
+    instances.set(section, () => {
+      controller.abort();
+      observer.disconnect();
+      headObserver.disconnect();
+      clearTimeout(resizeTimer);
+      timers.forEach(id => clearTimeout(id));
+      instances.delete(section);
+    });
+  }
+
+  window.BZTarocchi = { init };
+  document.querySelectorAll(selector).forEach(init);
+  document.addEventListener('shopify:section:load', event => {
+    if (event.target.matches(selector)) init(event.target);
+    else event.target.querySelectorAll(selector).forEach(init);
+  });
+  document.addEventListener('shopify:section:unload', event => {
+    if (event.target.matches(selector)) instances.get(event.target)?.();
+    else event.target.querySelectorAll(selector).forEach(section => instances.get(section)?.());
+  });
+})();
+</script>
+<script>
+(() => {
+  const SETS = {"desideri:intuizione": {"src": "theme", "set": "intuizione", "items": [{"name": "Ametista grezza", "sub": "Calma e intuizione", "price": 600, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG_9341.jpg?v=1793211573&width=192", "avail": true}, {"name": "Braccialetto con Ametista, Avventurina e Cristallo di Rocca", "sub": "Calma e intuizione", "price": 1590, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/BraccialettoAmetistaAvventurina.jpg?v=1785162904&width=192", "avail": true}, {"name": "Ciondolo a cuore con Ametista", "sub": "Calma e intuizione", "price": 1150, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/D74AB36C-B53F-40B2-8671-CD46B444BE1B_0adb4c59-c259-481f-a79f-dc29a32fb9fc.jpg?v=1768480405&width=192", "avail": true}]}, "desideri:coraggio": {"src": "theme", "set": "coraggio", "items": [{"name": "Corniola burattata", "sub": "Coraggio e creatività", "price": 400, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/2E89BBA4-E316-4303-B9B9-6043E4D3A820.jpg?v=1788861841&width=192", "avail": true}, {"name": "Occhio di Tigre grezzo", "sub": "Coraggio e iniziativa", "price": 450, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG_9345.jpg?v=1793211556&width=192", "avail": true}, {"name": "Braccialetto con Occhio di Tigre", "sub": "Coraggio e iniziativa", "price": 1390, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG-1077.jpg?v=1752502869&width=192", "avail": true}]}, "desideri:protezione": {"src": "theme", "set": "protezione", "items": [{"name": "Tormalina Nera grezza", "sub": "Protezione e purificazione", "price": 750, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG_9664.jpg?v=1794159560&width=192", "avail": true}, {"name": "Braccialetto con Shungite", "sub": "Radicamento e stabilità", "price": 2290, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/BraccialettoinShunghite.jpg?v=1780680834&width=192", "avail": true}, {"name": "Ciondolo a goccia con Ossidiana Nera", "sub": "Protezione e stabilità emotiva", "price": 1050, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/FullSizeRender_23e2c768-60b0-45cb-afaa-ba9641a0a89e.jpg?v=1773130689&width=192", "avail": true}]}, "desideri:amore": {"src": "theme", "set": "amore", "items": [{"name": "Quarzo Rosa grezzo", "sub": "Amore e armonia", "price": 600, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG_9340.jpg?v=1793211615&width=192", "avail": true}, {"name": "Braccialetto con Quarzo Rosa e Rodonite", "sub": "Perdono e riconciliazione", "price": 1890, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/FullSizeRender_0d4fe9b3-d5fc-41df-bd9d-554622a66bec.jpg?v=1785162412&width=192", "avail": true}, {"name": "Ciondolo con Quarzo Rosa", "sub": "Amore e armonia", "price": 850, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/Condolo_in_quarzo_rosa_con_gancio_2.jpg?v=1774883052&width=192", "avail": true}]}, "desideri:comunicazione": {"src": "theme", "set": "comunicazione", "items": [{"name": "Lapislazzuli grezzo", "sub": "Comunicazione e saggezza", "price": 650, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/6FC758DC-EAD9-4C8A-A70F-19BA17C57C69.png?v=1793563723&width=192", "avail": true}, {"name": "Braccialetto con Lapislazzuli", "sub": "Comunicazione e saggezza", "price": 1790, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/IMG-6635.png?v=1787150315&width=192", "avail": true}, {"name": "Ciondolo a cuore con Lapislazzuli", "sub": "Comunicazione e saggezza", "price": 1050, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/ciondoloacuoreinlapislazzuli.jpg?v=1783354918&width=192", "avail": true}]}, "desideri:serenita": {"src": "theme", "set": "serenita", "items": [{"name": "Ametista burattata", "sub": "Calma e intuizione", "price": 600, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/E8991915-B2F1-49F5-AD6D-E8A4796B5674.jpg?v=1788862194&width=192", "avail": true}, {"name": "Braccialetto con Ametista", "sub": "Calma e intuizione", "price": 1590, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/43782749287.jpg?v=1745532005&width=192", "avail": true}, {"name": "Candela 6° chakra Ajna", "sub": "lavanda, 130 g", "price": 1590, "tagged": 1, "img": "https://benesserezen.shop/cdn/shop/files/CandelaprofumatainceradisoiachakraAjnalavandatierra.jpg?v=1791187114&width=192", "avail": true}]}, "senti:agitazione": {"src": "derived", "items": [{"handle": "ametista", "name": "Ametista", "sub": "", "price": 600, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG_9341.jpg?v=1793211573&width=192", "tagged": 1, "avail": true}, {"handle": "braccialetto-in-rodonite", "name": "Braccialetto con Rodonite", "sub": "", "price": 1590, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/FullSizeRender_6e67206f-e1d9-49f7-9d99-eaee61bbdb42.jpg?v=1768481815&width=192", "tagged": 0, "avail": true}, {"handle": "ciondolo-di-howlite-bianca-con-gancio", "name": "Ciondolo con Howlite Bianca", "sub": "", "price": 850, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/CiondolodiHowlitebiancacongancio_28f36c74-34f5-41c8-8984-3dd93431e813.jpg?v=1788103989&width=192", "tagged": 0, "avail": true}]}, "senti:tristezza": {"src": "derived", "items": [{"handle": "pietre-burattate-quarzo-citrino", "name": "Quarzo Citrino", "sub": "", "price": 400, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-7116.jpg?v=1788794125&width=192", "tagged": 1, "avail": true}, {"handle": "braccialetto-citrine-naturelle", "name": "Braccialetto con Citrino", "sub": "", "price": 1890, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/FullSizeRender_2ffbee5b-379e-407f-af34-f4df216f180b.jpg?v=1786368916&width=192", "tagged": 1, "avail": true}, {"handle": "ciondolo-in-calcite-arancine-grezza", "name": "Ciondolo con Calcite Arancione Grezza", "sub": "", "price": 1050, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/Ciondoloincalcitearancionegrezza.jpg?v=1774884033&width=192", "tagged": 0, "avail": true}]}, "senti:paura": {"src": "derived", "items": [{"handle": "pietre-burattate-quarzo-fume", "name": "Quarzo Fumé", "sub": "", "price": 400, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-7111.jpg?v=1788794087&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-con-hematite", "name": "Braccialetto con Ematite", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/FullSizeRender_063d1a90-d18e-47f2-98f1-3d81e5b0a363.jpg?v=1773056966&width=192", "tagged": 1, "avail": true}, {"handle": "ciondolo-in-malachite-grezza", "name": "Ciondolo con Malachite Grezza", "sub": "", "price": 1050, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/Ciondoloinmalanchitegrezza.jpg?v=1774883748&width=192", "tagged": 0, "avail": true}]}, "senti:confusione": {"src": "derived", "items": [{"handle": "pietre-burattate-cristallo-di-rocca", "name": "Cristallo di Rocca", "sub": "", "price": 450, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/DB4ED829-B8B2-47A0-AA12-6D8EE8557FD3.jpg?v=1788861895&width=192", "tagged": 1, "avail": true}, {"handle": "mala-bracciale-cristallo-di-rocca-loto", "name": "Braccialetto con Cristallo di Rocca - Fiore di Loto", "sub": "", "price": 1590, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-0236.jpg?v=1749161158&width=192", "tagged": 0, "avail": true}, {"handle": "ciondolo-cianite-blu-grezza", "name": "Ciondolo con Cianite Blu Grezza", "sub": "", "price": 850, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-2032.jpg?v=1756159528&width=192", "tagged": 0, "avail": true}]}, "senti:insicurezza": {"src": "derived", "items": [{"handle": "pietre-burattate-diaspro-giallo", "name": "Diaspro Giallo", "sub": "", "price": 400, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-7109.jpg?v=1788793995&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-calcite-miele", "name": "Braccialetto con Calcite Miele", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-2593.jpg?v=1759960488&width=192", "tagged": 0, "avail": true}, {"handle": "septaria-pietra-del-drago", "name": "Septaria \"Pietra del Drago\"", "sub": "", "price": 950, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG_9829.jpg?v=1794647476&width=192", "tagged": 0, "avail": true}]}, "senti:blocco": {"src": "derived", "items": [{"handle": "ciondolo-in-ossidiana-neve-goccia", "name": "Ciondolo con Ossidiana Neve - Goccia", "sub": "", "price": 1050, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/01F5F2AD-4989-4326-819E-3711E988C8A6.jpg?v=1768477521&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-unakite", "name": "Braccialetto con Unakite", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-6346.png?v=1786179615&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-con-avventurina-arancione", "name": "Braccialetto con Avventurina Arancione", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/BraccialettoconAvventurinaArancione.jpg?v=1783352037&width=192", "tagged": 0, "avail": true}]}, "desideri:abbondanza": {"src": "derived", "items": [{"handle": "pirite", "name": "Pirite", "sub": "", "price": 1150, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG_9832.jpg?v=1794647427&width=192", "tagged": 0, "avail": true}, {"handle": "bracciale-avventurina-naturale", "name": "Braccialetto con Avventurina Verde", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/FullSizeRender_7aa892b9-8f30-4716-9359-f6a62bfe5393.jpg?v=1768554539&width=192", "tagged": 0, "avail": true}, {"handle": "ciondolo-a-goccia-di-giada-verde", "name": "Ciondolo con Giada Verde - Goccia", "sub": "", "price": 1050, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/FullSizeRender_b6dd8e7a-47e4-4064-aa2f-a4347f11f50b.jpg?v=1783433117&width=192", "tagged": 0, "avail": true}]}, "desideri:gioia": {"src": "derived", "items": [{"handle": "calcite-gialla", "name": "Calcite Gialla", "sub": "", "price": 450, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG_9347.jpg?v=1793211405&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-oplae-jaune", "name": "Braccialetto con Opale Giallo", "sub": "", "price": 1690, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/225712CC-2208-4DF9-B114-F2D22DF684CB.jpg?v=1786178956&width=192", "tagged": 1, "avail": true}, {"handle": "ciondolo-in-pietra-del-sole-grezza", "name": "Ciondolo con Pietra del Sole Grezza", "sub": "", "price": 850, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/IMG-2041.jpg?v=1756159668&width=192", "tagged": 0, "avail": true}]}, "desideri:concentrazione": {"src": "derived", "items": [{"handle": "pietre-burattate-sodalite", "name": "Sodalite", "sub": "", "price": 700, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/EDFEFFAF-539B-4D46-8372-2D7EF9ECE5F4.jpg?v=1788862003&width=192", "tagged": 0, "avail": true}, {"handle": "braccialetto-fluorite", "name": "Braccialetto con Fluorite", "sub": "", "price": 1390, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/F59E3258-3E2D-48CF-877E-B7CD0219EFE2.jpg?v=1786179027&width=192", "tagged": 0, "avail": true}, {"handle": "ciondolo-in-occhio-di-falco-grezzo", "name": "Ciondolo con Occhio di Falco Grezzo", "sub": "", "price": 850, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/ciondolo_occhio_di_falco_grezzo_3.jpg?v=1776667384&width=192", "tagged": 0, "avail": true}]}, "desideri:purificazione": {"src": "derived", "items": [{"handle": "piatto-selenite-lotus", "name": "Piatto di Ricarica in Selenite - 10 cm", "sub": "", "price": 1790, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/BBD26C72-7C06-46EB-9C93-9F72D349154F.jpg?v=1768905991&width=192", "tagged": 0, "avail": true}, {"handle": "pietre-burattate-cristallo-di-rocca", "name": "Cristallo di Rocca", "sub": "", "price": 450, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/DB4ED829-B8B2-47A0-AA12-6D8EE8557FD3.jpg?v=1788861895&width=192", "tagged": 1, "avail": true}, {"handle": "ciondolo-in-quarzo-latteo-forato", "name": "Ciondolo con Quarzo Latteo", "sub": "", "price": 850, "img": "https://cdn.shopify.com/s/files/1/0917/9719/3042/files/Ciondoloinquarzolatteoforato.jpg?v=1788103803&width=192", "tagged": 0, "avail": true}]}};
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  const money = c => (c/100).toFixed(2).replace('.', ',') + '\u00a0€';
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
+  const noun = n => n === 1 ? 'pezzo' : 'pezzi';
+  const section = document.querySelector('[data-bz-tarocchi]');
+  const timers = new WeakMap();
+
+  function rowHtml(it){
+    return '<label class="bz-pick__row" data-price="'+it.price+'" data-tagged="'+it.tagged+'">'+
+      '<input class="bz-vh bz-pick__input" type="checkbox" checked aria-label="Includi nel set: '+esc(it.name)+'">'+
+      '<span class="bz-pick__box" aria-hidden="true"><i class="ph-bold ph-check"></i></span>'+
+      '<span class="bz-pick__thumb"><img src="'+esc(it.img)+'" alt="" width="192" height="192" loading="lazy" decoding="async"></span>'+
+      '<span class="bz-pick__text"><span class="bz-pick__name">'+esc(it.name)+'</span>'+(it.sub?'<span class="bz-pick__sub">'+esc(it.sub)+'</span>':'')+'</span>'+
+      '<span class="bz-pick__price">'+money(it.price)+'</span></label>';
+  }
+  function panelHtml(key, title, set){
+    const id = 'rit-'+key;
+    return '<div class="rit__head"><h3 id="'+id+'-t" tabindex="-1">Il set <em>'+esc(title)+'</em></h3>'+
+      '<button class="rit__x" type="button" aria-label="Chiudi" aria-controls="'+id+'"><i class="ph ph-x" aria-hidden="true"></i></button></div>'+
+      '<div class="bz-pick" data-discount-min="3"><div class="bz-pick__rows" role="group" aria-label="Pezzi del set">'+set.items.map(rowHtml).join('')+'</div>'+
+      '<div class="bz-pick__foot"><div class="bz-pick__sum"><span class="bz-pick__count"></span>'+
+      '<span class="bz-pick__deal" data-on="0"><s class="bz-pick__was"></s><span class="bz-pick__off">−10%</span></span></div>'+
+      '<button class="btn gold bz-pick__cta" type="button"><span class="bz-pick__ico" aria-hidden="true"><i class="ph ph-handbag i-bag"></i><i class="ph-bold ph-check i-ok"></i></span><span class="bz-pick__cta-t"></span></button></div>'+
+      '<p class="bz-vh bz-pick__status" role="status"></p></div>';
+  }
+  function update(panel){
+    const rows = [...panel.querySelectorAll('.bz-pick__row')];
+    const on = rows.filter(r => r.querySelector('input').checked);
+    const n = on.length, full = on.reduce((a,r) => a + +r.dataset.price, 0);
+    const tagged = on.filter(r => r.dataset.tagged === '1').length;
+    const discount = n === 3 && tagged === 3;
+    const total = discount ? Math.round(full * .9) : full;
+    panel.querySelector('.bz-pick__count').textContent = n + ' ' + noun(n);
+    const deal = panel.querySelector('.bz-pick__deal');
+    deal.dataset.on = discount ? '1' : '0'; deal.setAttribute('aria-hidden', String(!discount));
+    panel.querySelector('.bz-pick__was').textContent = money(full);
+    const cta = panel.querySelector('.bz-pick__cta');
+    cta.disabled = n === 0;
+    cta.classList.remove('is-done');
+    panel.querySelector('.bz-pick__cta-t').textContent = n ? 'Aggiungi ' + n + ' ' + noun(n) + ' · ' + money(total) : 'Aggiungi al carrello';
+  }
+  function show(panel, html){
+    const inner = panel.querySelector('.rit__in');
+    clearTimeout(timers.get(panel));
+    const fill = () => {
+      inner.innerHTML = html; update(panel);
+      panel.hidden = false; void panel.offsetWidth; panel.classList.add('is-in');
+      const h = panel.querySelector('h3'); h.focus({preventScroll:true});
+      requestAnimationFrame(() => {
+        const r = panel.getBoundingClientRect();
+        if (r.bottom > innerHeight || r.top < 0) {
+          const y = scrollY + r.top - Math.max(12, innerHeight - r.height - 12);
+          const target = r.height + 24 > innerHeight ? scrollY + r.top - 12 : Math.max(scrollY + r.top - innerHeight + r.height + 16, 0);
+          scrollTo({ top: target, behavior: RM.matches ? 'auto' : 'smooth' });
+        }
+      });
+    };
+    if (!panel.hidden && panel.classList.contains('is-in') && !RM.matches) {
+      panel.classList.remove('is-in');
+      timers.set(panel, setTimeout(fill, 160));
+    } else fill();
+  }
+  function hide(panel, link){
+    clearTimeout(timers.get(panel));
+    panel.classList.remove('is-in');
+    const done = () => { panel.hidden = true; panel.querySelector('.rit__in').innerHTML = ''; };
+    if (RM.matches) done(); else timers.set(panel, setTimeout(done, 220));
+    if (link) link.focus({preventScroll:true});
+  }
+  section.addEventListener('bz:rit', e => {
+    const { deck, slug, title, link, silent } = e.detail;
+    const panel = document.getElementById('rit-' + deck);
+    if (!slug) { hide(panel, silent ? null : link); return; }
+    const set = SETS[deck + ':' + slug];
+    if (!set) { hide(panel); return; }
+    show(panel, panelHtml(deck, title, set));
+  });
+  section.addEventListener('change', e => {
+    if (e.target.matches('.rit .bz-pick__input')) update(e.target.closest('.rit'));
+  });
+  section.addEventListener('click', e => {
+    const x = e.target.closest('.rit__x');
+    if (x) { const deck = x.closest('.deck'); deck._bzClose && deck._bzClose(); return; }
+    const cta = e.target.closest('.rit .bz-pick__cta');
+    if (cta && !cta.disabled) {
+      const panel = cta.closest('.rit');
+      const n = panel.querySelectorAll('.bz-pick__input:checked').length;
+      const t = cta.querySelector('.bz-pick__cta-t');
+      cta.classList.add('is-done'); t.textContent = 'Aggiunto';
+      panel.querySelector('.bz-pick__status').textContent = n + ' ' + noun(n) + (n === 1 ? ' aggiunto' : ' aggiunti') + ' al carrello.';
+      setTimeout(() => { if (panel.contains(cta)) update(panel); }, 1600);
+    }
+  });
+  section.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && e.target.closest('.rit')) { const deck = e.target.closest('.deck'); deck._bzClose && deck._bzClose(); }
+  });
+})();
+</script>
+</body>
+</html>
